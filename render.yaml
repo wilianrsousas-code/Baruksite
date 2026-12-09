@@ -1,1 +1,26 @@
-
+# Render Blueprint — servidor BARUK TIGERS (API + webhook da Sol)
+services:
+  - type: web
+    name: baruk-tigers-api
+    env: node
+    plan: free
+    buildCommand: npm install --legacy-peer-deps && npm run build
+    startCommand: npx tsx server.ts
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: APP_URL
+        value: https://equipebaruk.netlify.app
+      - key: SOL_WEBHOOK_SECRET
+        sync: false
+      - key: RD_STATION_API_KEY
+        sync: false
+      - key: RD_STATION_WEBHOOK_URL
+        sync: false
+      - key: META_CONVERSIONS_API_TOKEN
+        sync: false
+      - key: META_PIXEL_ID_SERVER
+        sync: false
