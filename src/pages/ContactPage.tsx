@@ -107,19 +107,18 @@ export function ContactPage() {
               </Link>
             </div>
 
-            <div className="p-5 border border-neutral-200 rounded-lg text-xs text-neutral-600 space-y-1.5">
-              <p className="inline-flex items-center gap-1.5 font-semibold text-[#101010]">
+            <p className="text-xs text-neutral-600 leading-relaxed">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#101010]">
                 <ShieldCheck className="w-4 h-4 text-[#FF7900]" />
-                Canal LGPD — Privacidade e Dados Pessoais
-              </p>
-              <p className="leading-relaxed">
-                Este portal pertence exclusivamente à equipe comercial de corretores BARUK TIGERS
-                vinculada à VIC Engenharia, sem vínculo de imobiliária, sem vínculo com o RH
-                corporativo da VIC e sem exibição de credenciamentos nominais. Para solicitar
-                acesso, correção ou eliminação de dados pessoais tratados pela equipe, utilize o
-                formulário indicando “Solicitação LGPD”.
-              </p>
-            </div>
+                Privacidade (LGPD)
+              </span>{' '}
+              Para solicitações sobre seus dados pessoais, use o formulário indicando
+              “Solicitação LGPD” ou consulte nossa{' '}
+              <Link to="/privacidade" className="underline hover:text-[#FF7900]">
+                Política de Privacidade
+              </Link>
+              .
+            </p>
           </div>
 
           <div className="lg:col-span-7 bg-[#F5F5F5] border border-neutral-200 rounded-lg p-6 sm:p-8">
