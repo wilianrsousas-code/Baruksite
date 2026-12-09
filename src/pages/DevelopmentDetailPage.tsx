@@ -14,7 +14,6 @@ import { FinancingSimulator } from '../components/FinancingSimulator';
 import { LeadCaptureForm } from '../components/LeadCaptureForm';
 import { SafeImage } from '../components/SafeImage';
 import { SeoHead } from '../components/SeoHead';
-import { TeamShareKit } from '../components/TeamShareKit';
 import { usePortal } from '../context/PortalContext';
 import { DEFAULT_DEVELOPMENT_GALLERIES, DEFAULT_PRICE_FALLBACK } from '../data/defaults';
 import { fetchDevelopmentImages } from '../services/cms';
@@ -150,7 +149,6 @@ export function DevelopmentDetailPage() {
                   src={dev.coverImageUrl}
                   alt={dev.name}
                   fallbackLabel={dev.name}
-                  priority
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -202,18 +200,18 @@ export function DevelopmentDetailPage() {
                   </div>
                 </dl>
 
-                <div className="flex flex-col sm:flex-row flex-wrap gap-3">
+                <div className="flex flex-wrap gap-3">
                   {isSoldOut ? (
                     <Link
                       to="/empreendimentos/eco-vic-horizonte"
-                      className="flex-1 inline-flex items-center justify-center px-4 py-3 min-h-[44px] text-xs font-bold bg-[#FF7900] hover:bg-[#FF5100] text-white rounded-md transition-colors whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center px-4 py-3 text-xs font-bold bg-[#FF7900] hover:bg-[#FF5100] text-white rounded-md transition-colors whitespace-nowrap"
                     >
                       Ver Eco Vic Horizonte (Disponível)
                     </Link>
                   ) : (
                     <a
                       href="#interesse"
-                      className="flex-1 inline-flex items-center justify-center px-4 py-3 min-h-[44px] text-xs font-bold bg-[#FF7900] hover:bg-[#FF5100] text-white rounded-md transition-colors whitespace-nowrap"
+                      className="flex-1 inline-flex items-center justify-center px-4 py-3 text-xs font-bold bg-[#FF7900] hover:bg-[#FF5100] text-white rounded-md transition-colors whitespace-nowrap"
                     >
                       Receber informações
                     </a>
@@ -229,7 +227,7 @@ export function DevelopmentDetailPage() {
                           contentCategory: 'empreendimento',
                         })
                       }
-                      className="inline-flex items-center justify-center gap-1.5 px-4 py-3 min-h-[44px] text-xs font-bold border border-white/25 hover:border-[#FF7900] text-white rounded-md transition-colors whitespace-nowrap"
+                      className="inline-flex items-center justify-center gap-1.5 px-4 py-3 text-xs font-bold border border-white/25 hover:border-[#FF7900] text-white rounded-md transition-colors whitespace-nowrap"
                     >
                       <MessageCircle className="w-4 h-4" />
                       WhatsApp
@@ -269,11 +267,11 @@ export function DevelopmentDetailPage() {
                       para ampliar.
                     </p>
                   </div>
-                  <div className="flex flex-wrap gap-1 w-full sm:w-auto rounded-md border border-neutral-200 bg-[#F5F5F5] p-1 text-xs font-semibold">
+                  <div className="inline-flex rounded-md border border-neutral-200 bg-[#F5F5F5] p-0.5 text-xs font-semibold">
                     <button
                       type="button"
                       onClick={() => setGalleryTab('all')}
-                      className={`flex-1 sm:flex-initial px-3 py-2 min-h-[38px] rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-3 py-1.5 rounded transition-colors cursor-pointer ${
                         galleryTab === 'all'
                           ? 'bg-[#101010] text-white'
                           : 'text-neutral-600 hover:text-[#101010]'
@@ -284,7 +282,7 @@ export function DevelopmentDetailPage() {
                     <button
                       type="button"
                       onClick={() => setGalleryTab('gallery')}
-                      className={`flex-1 sm:flex-initial px-3 py-2 min-h-[38px] rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-3 py-1.5 rounded transition-colors cursor-pointer ${
                         galleryTab === 'gallery'
                           ? 'bg-[#101010] text-white'
                           : 'text-neutral-600 hover:text-[#101010]'
@@ -295,7 +293,7 @@ export function DevelopmentDetailPage() {
                     <button
                       type="button"
                       onClick={() => setGalleryTab('floorplan')}
-                      className={`flex-1 sm:flex-initial px-3 py-2 min-h-[38px] rounded transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`px-3 py-1.5 rounded transition-colors cursor-pointer ${
                         galleryTab === 'floorplan'
                           ? 'bg-[#101010] text-white'
                           : 'text-neutral-600 hover:text-[#101010]'
@@ -483,14 +481,6 @@ export function DevelopmentDetailPage() {
               </p>
             </div>
 
-            {/* Team UTM Share Kit */}
-            <TeamShareKit
-              title={dev.name}
-              summary={dev.summary}
-              path={`/empreendimentos/${dev.slug}`}
-              contentType="empreendimento"
-              defaultCampaign={dev.slug}
-            />
           </div>
 
           {/* Sticky Interest Form (Funil A) */}
@@ -538,7 +528,7 @@ export function DevelopmentDetailPage() {
             <h2 className="font-display text-2xl font-extrabold text-[#101010] mb-8">
               Outros empreendimentos
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {related.map((item) => (
                 <Link
                   key={item.id}
@@ -588,7 +578,7 @@ export function DevelopmentDetailPage() {
               <button
                 type="button"
                 onClick={() => setLightboxIndex(null)}
-                className="inline-flex items-center justify-center gap-1 px-3 py-2 min-h-[44px] min-w-[44px] rounded bg-white/10 hover:bg-[#FF7900] text-white font-semibold cursor-pointer shrink-0"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded bg-white/10 hover:bg-[#FF7900] text-white font-semibold cursor-pointer"
                 aria-label="Fechar visualização"
               >
                 <X className="w-4 h-4" />
@@ -612,7 +602,7 @@ export function DevelopmentDetailPage() {
                         (lightboxIndex - 1 + filteredGallery.length) % filteredGallery.length
                       )
                     }
-                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-black/75 hover:bg-[#FF7900] text-white cursor-pointer"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/70 hover:bg-[#FF7900] text-white cursor-pointer"
                     aria-label="Imagem anterior"
                   >
                     <ChevronLeft className="w-5 h-5" />
@@ -622,7 +612,7 @@ export function DevelopmentDetailPage() {
                     onClick={() =>
                       setLightboxIndex((lightboxIndex + 1) % filteredGallery.length)
                     }
-                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-black/75 hover:bg-[#FF7900] text-white cursor-pointer"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2.5 rounded-full bg-black/70 hover:bg-[#FF7900] text-white cursor-pointer"
                     aria-label="Próxima imagem"
                   >
                     <ChevronRight className="w-5 h-5" />
