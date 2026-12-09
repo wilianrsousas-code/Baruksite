@@ -4,7 +4,6 @@ import { SafeImage } from '../components/SafeImage';
 import { SeoHead } from '../components/SeoHead';
 import { usePortal } from '../context/PortalContext';
 import { BRAND_IMAGES, DEFAULT_PRICE_FALLBACK } from '../data/defaults';
-import { formatPtBrDate } from '../utils/date';
 
 const PILLARS = [
   {
@@ -86,7 +85,6 @@ export function HomePage() {
           <SafeImage
             src={activeBanner?.imageUrl || BRAND_IMAGES.heroTigerSplit}
             alt="Olhar focado do tigre em obsidiana — identidade BARUK TIGERS"
-            priority
             className="w-full h-full object-cover object-right opacity-90"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-[#080808] via-[#080808]/88 via-50% to-[#080808]/15" />
@@ -111,10 +109,10 @@ export function HomePage() {
                 'Equipe comercial de corretores comissionados dedicada aos empreendimentos da VIC Engenharia — atendimento consultivo para compradores e carreira comercial para quem quer ser Tiger.'}
             </p>
 
-            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3.5 pt-2">
               <Link
                 to={activeBanner?.primaryCtaHref || '/empreendimentos'}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] text-sm font-bold text-white bg-[#FF7900] hover:bg-[#FF5100] rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-[#FF7900] hover:bg-[#FF5100] rounded-md transition-colors whitespace-nowrap"
               >
                 {activeBanner?.primaryCtaLabel || 'QUERO COMPRAR MEU IMÓVEL'}
                 <ArrowRight className="w-4 h-4" />
@@ -122,19 +120,11 @@ export function HomePage() {
 
               <Link
                 to={activeBanner?.secondaryCtaHref || '/seja-um-tiger'}
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 min-h-[44px] text-sm font-bold text-white bg-black/50 border border-white/30 hover:border-[#FF7900] hover:bg-white/10 rounded-md transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-6 py-3.5 text-sm font-bold text-white bg-black/50 border border-white/30 hover:border-[#FF7900] hover:bg-white/10 rounded-md transition-colors whitespace-nowrap"
               >
                 {activeBanner?.secondaryCtaLabel || 'QUERO SER CORRETOR'}
               </Link>
             </div>
-
-            {siteSettings.showVicAffiliation && (
-              <p className="pt-4 text-xs text-white/65 max-w-xl leading-relaxed">
-                Portal exclusivo da equipe comercial de corretores comissionados BARUK TIGERS
-                vinculada à VIC Engenharia, com captação via RD Station. Não somos imobiliária,
-                construtora nem o RH corporativo da VIC Engenharia.
-              </p>
-            )}
           </div>
         </div>
       </section>
@@ -320,24 +310,24 @@ export function HomePage() {
                       <p className="text-xs font-semibold text-[#101010]">
                         {dev.priceDisplay || DEFAULT_PRICE_FALLBACK}
                       </p>
-                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <div className="grid grid-cols-2 gap-2.5">
                         <Link
                           to={`/empreendimentos/${dev.slug}`}
-                          className="inline-flex items-center justify-center px-3 py-2.5 min-h-[42px] text-xs font-semibold text-[#101010] border border-neutral-300 hover:border-[#101010] rounded-md transition-colors text-center whitespace-nowrap"
+                          className="inline-flex items-center justify-center px-3 py-2.5 text-xs font-semibold text-[#101010] border border-neutral-300 hover:border-[#101010] rounded-md transition-colors text-center"
                         >
                           Conheça o imóvel
                         </Link>
                         {isSoldOut ? (
                           <Link
                             to="/empreendimentos/eco-vic-horizonte"
-                            className="inline-flex items-center justify-center px-3 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#101010] hover:bg-[#FF7900] rounded-md transition-colors text-center whitespace-nowrap"
+                            className="inline-flex items-center justify-center px-3 py-2.5 text-xs font-semibold text-white bg-[#101010] hover:bg-[#FF7900] rounded-md transition-colors text-center"
                           >
                             Ver disponível
                           </Link>
                         ) : (
                           <Link
                             to={`/empreendimentos/${dev.slug}#interesse`}
-                            className="inline-flex items-center justify-center px-3 py-2.5 min-h-[42px] text-xs font-semibold text-white bg-[#FF7900] hover:bg-[#FF5100] rounded-md transition-colors text-center whitespace-nowrap"
+                            className="inline-flex items-center justify-center px-3 py-2.5 text-xs font-semibold text-white bg-[#FF7900] hover:bg-[#FF5100] rounded-md transition-colors text-center"
                           >
                             Tenho interesse
                           </Link>
@@ -396,7 +386,7 @@ export function HomePage() {
                 <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 mb-2">
                   <span className="font-semibold text-[#FF7900]">{article.categoryName}</span>
                   <span aria-hidden="true">·</span>
-                  <span className="tabular-nums">{formatPtBrDate(article.publishedAt)}</span>
+                  <span className="tabular-nums">{article.publishedAt || 'Recente'}</span>
                   <span aria-hidden="true">·</span>
                   <span>{article.readingTimeMinutes} min de leitura</span>
                 </div>
@@ -446,7 +436,7 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[320px] rounded-lg overflow-hidden border border-white/10">
+              <div className="h-full min-h-[260px] rounded-lg overflow-hidden border border-white/10">
                 <SafeImage
                   src={BRAND_IMAGES.recruitmentTiger}
                   alt="Identidade visual BARUK TIGERS"
@@ -475,7 +465,7 @@ export function HomePage() {
                 <Link
                   key={item.title}
                   to={item.to}
-                  className="group h-full bg-white border border-neutral-200 hover:border-[#FF7900] rounded-lg p-6 flex flex-col transition-colors"
+                  className="group bg-white border border-neutral-200 hover:border-[#FF7900] rounded-lg p-6 flex flex-col transition-colors"
                 >
                   <Icon className="w-6 h-6 text-[#FF7900] mb-4" strokeWidth={1.75} />
                   <h3 className="font-display text-base font-bold text-[#101010] mb-2 group-hover:text-[#FF7900] transition-colors">
