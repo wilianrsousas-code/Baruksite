@@ -11,21 +11,17 @@ import type {
   TeamMember,
 } from '../types/baruk';
 
-import heroTigerSplitImg from '../assets/images/hero_tiger_split_obsidian_1796770531092.webp';
-import recruitmentTigerImg from '../assets/images/recruitment_tiger_editorial_1796766157631.webp';
-import newsBlueprintImg from '../assets/images/news_mercado_imobiliario_1796766159296.webp';
-
 export const BRAND_IMAGES = {
-  heroTigerSplit: heroTigerSplitImg,
-  heroArchitecture: heroTigerSplitImg,
-  recruitmentTiger: recruitmentTigerImg,
+  heroTigerSplit: '/src/assets/images/hero_tiger_split_obsidian_1796770531092.webp',
+  heroArchitecture: '/src/assets/images/hero_tiger_split_obsidian_1796770531092.webp',
+  recruitmentTiger: '/src/assets/images/recruitment_tiger_editorial_1796766157631.webp',
   ecoVicHorizonte: '/assets/eco-vic/horizonte/lazer-geral.webp',
   ecoVicPanorama: '/assets/eco-vic/panorama/lazer-geral.webp',
   ecoVicVista: '/assets/eco-vic/vista/foto-obra-1.jpg',
   devHorizonte: '/assets/eco-vic/horizonte/lazer-geral.webp',
   devAurora: '/assets/eco-vic/panorama/lazer-geral.webp',
-  newsBlueprint: newsBlueprintImg,
-  teamOffice: recruitmentTigerImg,
+  newsBlueprint: '/src/assets/images/news_mercado_imobiliario_1796766159296.webp',
+  teamOffice: '/src/assets/images/recruitment_tiger_editorial_1796766157631.webp',
 } as const;
 
 export const DEFAULT_PRICE_FALLBACK = 'Consulte as condições comerciais com nossa equipe.';
@@ -39,7 +35,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   accentColor: '#FF5100',
   showVicAffiliation: true,
   vicDisclaimer:
-    'Aviso institucional: este site pertence exclusivamente à equipe comercial de corretores BARUK TIGERS vinculada à atuação com empreendimentos da VIC Engenharia, com captação e atendimento integrados ao RD Station Marketing. Não possuímos vínculo de imobiliária, construtora ou incorporadora, este portal não é o site corporativo oficial da VIC Engenharia e, por proteção de dados (LGPD), não exibimos nomes individuais nem credenciamentos nominais de corretores.',
+    'Site da equipe comercial de corretores BARUK TIGERS, vinculada à VIC Engenharia. Não somos imobiliária, construtora ou incorporadora.',
   whatsappNumber: '5511916765453',
   whatsappDefaultMessage:
     'Olá! Encontrei o portal da equipe BARUK TIGERS e gostaria de conversar com um corretor.',
@@ -1024,7 +1020,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     name: 'Campanha Primeiro Imóvel (Modelo Demonstrativo)',
     slug: 'primeiro-imovel',
     templateType: 'captacao',
-    developmentId: 'eco-vic-horizonte',
+    developmentId: 'demo-dev-horizonte',
     isExternal: false,
     externalUrl: '',
     heroImageUrl: BRAND_IMAGES.heroArchitecture,
