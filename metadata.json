@@ -1,0 +1,8 @@
+{
+  "name": "BARUK TIGERS",
+  "description": "Portal da equipe comercial de corretores BARUK TIGERS vinculada à VIC Engenharia, com catálogo de empreendimentos, central editorial BARUK NEWS e captação integrada ao RD Station — Foco no propósito. Estratégia na conquista.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

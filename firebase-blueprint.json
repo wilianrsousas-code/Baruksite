@@ -1,0 +1,374 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Usuário administrativo do portal BARUK TIGERS com papel RBAC (admin, gestor, editor).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "gestor", "editor"] },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "active", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "TeamMember",
+      "description": "Profissional autorizado da equipe comercial BARUK TIGERS.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "roleTitle": { "type": "string", "maxLength": 120 },
+        "bio": { "type": "string", "maxLength": 1200 },
+        "photoUrl": { "type": "string", "maxLength": 600 },
+        "creci": { "type": "string", "maxLength": 60 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "contactEmail": { "type": "string", "maxLength": 180 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "isLeader": { "type": "boolean" },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "roleTitle", "bio", "isLeader", "order", "published", "isDemo", "authorId", "createdAt", "updatedAt"]
+    },
+    "Development": {
+      "title": "Development",
+      "description": "Empreendimento imobiliário autorizado para comercialização pela BARUK TIGERS.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "builder": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 100 },
+        "neighborhood": { "type": "string", "maxLength": 120 },
+        "typology": { "type": "string", "maxLength": 120 },
+        "areaRange": { "type": "string", "maxLength": 80 },
+        "commercialStatus": { "type": "string", "enum": ["Pré-lançamento", "Lançamento", "Em obras", "Pronto para morar"] },
+        "authorizedPrice": { "type": "number" },
+        "priceDisplay": { "type": "string", "maxLength": 160 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "description": { "type": "string", "maxLength": 8000 },
+        "coverImageUrl": { "type": "string", "maxLength": 600 },
+        "videoUrl": { "type": "string", "maxLength": 400 },
+        "mapEmbedUrl": { "type": "string", "maxLength": 600 },
+        "locationNotes": { "type": "string", "maxLength": 600 },
+        "highlights": { "type": "array" },
+        "infrastructure": { "type": "array" },
+        "leisureAreas": { "type": "array" },
+        "floorPlans": { "type": "array" },
+        "commercialConditions": { "type": "string", "maxLength": 1200 },
+        "featured": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isDemo": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "builder", "city", "neighborhood", "typology", "commercialStatus", "priceDisplay", "summary", "description", "coverImageUrl", "featured", "status", "isDemo", "authorId", "createdAt", "updatedAt"]
+    },
+    "DevelopmentImage": {
+      "title": "DevelopmentImage",
+      "description": "Imagem de galeria ou planta vinculada a um empreendimento.",
+      "type": "object",
+      "properties": {
+        "developmentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "url": { "type": "string", "maxLength": 600 },
+        "alt": { "type": "string", "maxLength": 200 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "kind": { "type": "string", "enum": ["gallery", "floorplan"] },
+        "order": { "type": "number" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["developmentId", "url", "alt", "kind", "order", "authorId", "createdAt"]
+    },
+    "Article": {
+      "title": "Article",
+      "description": "Artigo ou notícia editorial do portal BARUK NEWS com fluxo de revisão.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 280 },
+        "slug": { "type": "string", "maxLength": 160, "pattern": "^[a-z0-9\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 120 },
+        "categorySlug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "categoryName": { "type": "string", "maxLength": 100 },
+        "coverImageUrl": { "type": "string", "maxLength": 600 },
+        "coverImageCredit": { "type": "string", "maxLength": 200 },
+        "summary": { "type": "string", "maxLength": 600 },
+        "content": { "type": "string", "maxLength": 30000 },
+        "sources": { "type": "array" },
+        "tags": { "type": "array" },
+        "readingTimeMinutes": { "type": "number" },
+        "featured": { "type": "boolean" },
+        "editorialSource": { "type": "string", "enum": ["human", "ai_assisted_sol"] },
+        "status": { "type": "string", "enum": ["draft", "in_review", "approved", "published", "archived"] },
+        "publishedAt": { "type": "string", "maxLength": 60 },
+        "isDemo": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "slug", "authorName", "categorySlug", "categoryName", "coverImageUrl", "summary", "content", "readingTimeMinutes", "featured", "editorialSource", "status", "isDemo", "authorId", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Categoria editorial do BARUK NEWS.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 100, "pattern": "^[a-z0-9\\-]+$" },
+        "description": { "type": "string", "maxLength": 300 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "order", "active", "createdAt", "updatedAt"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Landing page comercial ou link de campanha externa configurada para tráfego pago.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 160 },
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "templateType": { "type": "string", "enum": ["lancamento", "empreendimento", "captacao", "visita", "recrutamento", "institucional", "evento"] },
+        "developmentId": { "type": "string", "maxLength": 128 },
+        "isExternal": { "type": "boolean" },
+        "externalUrl": { "type": "string", "maxLength": 600 },
+        "heroImageUrl": { "type": "string", "maxLength": 600 },
+        "title": { "type": "string", "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 360 },
+        "videoUrl": { "type": "string", "maxLength": 400 },
+        "benefits": { "type": "array" },
+        "description": { "type": "string", "maxLength": 6000 },
+        "funnelType": { "type": "string", "enum": ["real_estate", "recruitment", "institutional"] },
+        "rdConversionIdentifier": { "type": "string", "maxLength": 120 },
+        "whatsappMessage": { "type": "string", "maxLength": 400 },
+        "campaignTag": { "type": "string", "maxLength": 100 },
+        "startDate": { "type": "string", "maxLength": 40 },
+        "endDate": { "type": "string", "maxLength": 40 },
+        "status": { "type": "string", "enum": ["draft", "published", "archived"] },
+        "isDemo": { "type": "boolean" },
+        "seoTitle": { "type": "string", "maxLength": 120 },
+        "seoDescription": { "type": "string", "maxLength": 240 },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "slug", "templateType", "isExternal", "title", "subtitle", "funnelType", "rdConversionIdentifier", "status", "isDemo", "authorId", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Banner configurável da página inicial.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "subtitle": { "type": "string", "maxLength": 360 },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "primaryCtaLabel": { "type": "string", "maxLength": 60 },
+        "primaryCtaHref": { "type": "string", "maxLength": 240 },
+        "secondaryCtaLabel": { "type": "string", "maxLength": 60 },
+        "secondaryCtaHref": { "type": "string", "maxLength": 240 },
+        "order": { "type": "number" },
+        "active": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "subtitle", "imageUrl", "primaryCtaLabel", "primaryCtaHref", "order", "active", "isDemo", "authorId", "createdAt", "updatedAt"]
+    },
+    "MediaItem": {
+      "title": "MediaItem",
+      "description": "Ativo de mídia autorizado armazenado na biblioteca do BARUK ADMIN.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "url": { "type": "string", "maxLength": 600 },
+        "alt": { "type": "string", "maxLength": 240 },
+        "credit": { "type": "string", "maxLength": 180 },
+        "folder": { "type": "string", "enum": ["banners", "empreendimentos", "equipe", "noticias", "campanhas", "institucional"] },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "url", "alt", "folder", "authorId", "createdAt"]
+    },
+    "BuyerGuide": {
+      "title": "BuyerGuide",
+      "description": "Conteúdo educativo administrável do Guia do Comprador.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "slug": { "type": "string", "maxLength": 140, "pattern": "^[a-z0-9\\-]+$" },
+        "topic": { "type": "string", "maxLength": 100 },
+        "summary": { "type": "string", "maxLength": 500 },
+        "content": { "type": "string", "maxLength": 15000 },
+        "order": { "type": "number" },
+        "published": { "type": "boolean" },
+        "isDemo": { "type": "boolean" },
+        "authorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "slug", "topic", "summary", "content", "order", "published", "isDemo", "authorId", "createdAt", "updatedAt"]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Configurações institucionais públicas da marca BARUK TIGERS (sem credenciais secretas).",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "maxLength": 80 },
+        "slogan": { "type": "string", "maxLength": 140 },
+        "recruitmentSlogan": { "type": "string", "maxLength": 140 },
+        "logoUrl": { "type": "string", "maxLength": 600 },
+        "primaryColor": { "type": "string", "maxLength": 20 },
+        "accentColor": { "type": "string", "maxLength": 20 },
+        "showVicAffiliation": { "type": "boolean" },
+        "vicDisclaimer": { "type": "string", "maxLength": 400 },
+        "whatsappNumber": { "type": "string", "maxLength": 30 },
+        "whatsappDefaultMessage": { "type": "string", "maxLength": 400 },
+        "contactEmail": { "type": "string", "maxLength": 160 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "linkedinUrl": { "type": "string", "maxLength": 300 },
+        "creciInfo": { "type": "string", "maxLength": 200 },
+        "privacyPolicyText": { "type": "string", "maxLength": 20000 },
+        "cookiePolicyText": { "type": "string", "maxLength": 15000 },
+        "footerText": { "type": "string", "maxLength": 400 },
+        "seoDefaultTitle": { "type": "string", "maxLength": 120 },
+        "seoDefaultDescription": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["brandName", "slogan", "recruitmentSlogan", "showVicAffiliation", "updatedAt", "updatedBy"]
+    },
+    "IntegrationSettings": {
+      "title": "IntegrationSettings",
+      "description": "Identificadores públicos de mensuração e mapeamento de eventos (nunca armazena chaves secretas).",
+      "type": "object",
+      "properties": {
+        "rdTrackingScriptUrl": { "type": "string", "maxLength": 400 },
+        "rdCampaignSubdomain": { "type": "string", "maxLength": 200 },
+        "rdEmbedFormRealEstateId": { "type": "string", "maxLength": 160 },
+        "rdEmbedFormRecruitmentId": { "type": "string", "maxLength": 160 },
+        "rdEventRealEstate": { "type": "string", "maxLength": 120 },
+        "rdEventDevelopment": { "type": "string", "maxLength": 120 },
+        "rdEventVisit": { "type": "string", "maxLength": 120 },
+        "rdEventRecruitment": { "type": "string", "maxLength": 120 },
+        "rdEventContact": { "type": "string", "maxLength": 120 },
+        "metaPixelId": { "type": "string", "maxLength": 64 },
+        "ga4MeasurementId": { "type": "string", "maxLength": 64 },
+        "gtmContainerId": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": ["rdEventRealEstate", "rdEventDevelopment", "rdEventVisit", "rdEventRecruitment", "rdEventContact", "updatedAt", "updatedBy"]
+    },
+    "IntegrationLog": {
+      "title": "IntegrationLog",
+      "description": "Registro operacional sem PII de testes e verificações de integrações.",
+      "type": "object",
+      "properties": {
+        "funnel": { "type": "string", "enum": ["real_estate", "recruitment", "contact", "diagnostic"] },
+        "conversionIdentifier": { "type": "string", "maxLength": 120 },
+        "destination": { "type": "string", "maxLength": 80 },
+        "status": { "type": "string", "enum": ["sent", "not_configured", "error"] },
+        "message": { "type": "string", "maxLength": 500 },
+        "pagePath": { "type": "string", "maxLength": 240 },
+        "utmSource": { "type": "string", "maxLength": 120 },
+        "utmCampaign": { "type": "string", "maxLength": 120 },
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["funnel", "conversionIdentifier", "destination", "status", "message", "actorUid", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Trilha imutável de alterações administrativas do BARUK ADMIN.",
+      "type": "object",
+      "properties": {
+        "actorUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorEmail": { "type": "string", "maxLength": 200 },
+        "actorRole": { "type": "string", "enum": ["admin", "gestor", "editor"] },
+        "action": { "type": "string", "enum": ["create", "update", "delete", "publish", "archive", "config"] },
+        "collectionName": { "type": "string", "maxLength": 80 },
+        "documentId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["actorUid", "actorEmail", "actorRole", "action", "collectionName", "documentId", "summary", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Usuários administrativos e papéis RBAC (admin, gestor, editor)."
+    },
+    "/team_members/{memberId}": {
+      "schema": { "$ref": "#/entities/TeamMember" },
+      "description": "Membros autorizados da equipe BARUK TIGERS."
+    },
+    "/developments/{devId}": {
+      "schema": { "$ref": "#/entities/Development" },
+      "description": "Catálogo de empreendimentos imobiliários."
+    },
+    "/development_images/{imageId}": {
+      "schema": { "$ref": "#/entities/DevelopmentImage" },
+      "description": "Galeria e plantas vinculadas aos empreendimentos."
+    },
+    "/articles/{articleId}": {
+      "schema": { "$ref": "#/entities/Article" },
+      "description": "Notícias e artigos do portal BARUK NEWS."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Categorias editoriais do BARUK NEWS."
+    },
+    "/campaigns/{campaignId}": {
+      "schema": { "$ref": "#/entities/Campaign" },
+      "description": "Landing pages comerciais e campanhas de tráfego pago."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "#/entities/Banner" },
+      "description": "Banners da página inicial."
+    },
+    "/media/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaItem" },
+      "description": "Biblioteca de mídia administrativa."
+    },
+    "/buyer_guides/{guideId}": {
+      "schema": { "$ref": "#/entities/BuyerGuide" },
+      "description": "Artigos educativos e FAQ do Guia do Comprador."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Configurações institucionais públicas da plataforma."
+    },
+    "/integration_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/IntegrationSettings" },
+      "description": "IDs públicos de rastreamento e mapeamento de eventos de marketing."
+    },
+    "/integration_logs/{logId}": {
+      "schema": { "$ref": "#/entities/IntegrationLog" },
+      "description": "Logs operacionais sem PII das integrações."
+    },
+    "/audit_logs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Registro imutável de auditoria administrativa."
+    }
+  }
+}
