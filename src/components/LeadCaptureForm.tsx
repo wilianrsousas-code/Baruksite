@@ -128,6 +128,9 @@ export function LeadCaptureForm({
         website_hp: websiteHp,
       });
 
+      // Success: includes 'saved_pending' — the lead was received by the team
+      // and stored in the pending queue (RD Station unavailable/not configured).
+      // The visitor sees the normal confirmation, with no internal detail.
       if (result.ok) {
         const dedupeKey = `${funnel}_${resolvedConversionId}_${Date.now()}`;
         if (funnel === 'recruitment') {
@@ -136,9 +139,7 @@ export function LeadCaptureForm({
             contentCategory: 'recrutamento',
             dedupeKey,
           });
-          navigate('/obrigado-candidato', {
-            state: { funnel, rdStatus: result.rdStatus },
-          });
+          navigate('/obrigado-candidato');
         } else {
           trackEvent(funnel === 'contact' ? 'Contact' : 'Lead', cookieConsent, {
             contentName: developmentName || campaignTag || 'interesse_imobiliario',
@@ -146,7 +147,7 @@ export function LeadCaptureForm({
             dedupeKey,
           });
           navigate('/obrigado', {
-            state: { developmentName, funnel, rdStatus: result.rdStatus },
+            state: { developmentName, funnel },
           });
         }
         return;
@@ -378,8 +379,7 @@ export function LeadCaptureForm({
           <Link to="/privacidade" className="underline hover:text-[#FF7900]">
             Política de Privacidade (LGPD)
           </Link>{' '}
-          e autorizo o contato da equipe comercial de corretores BARUK TIGERS (vinculada à VIC
-          Engenharia, sem vínculo de imobiliária) via RD Station para atendimento desta solicitação.
+          e autorizo o contato da equipe BARUK TIGERS.
         </span>
       </label>
 
