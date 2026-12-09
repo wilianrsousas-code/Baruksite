@@ -101,6 +101,15 @@ Revisão independente do código, a pedido do gestor da equipe, antes da publica
 4. **`package.json`** — nome corrigido de `react-example` para `baruk-tigers`, versão `0.1.0`.
 5. **Fila de leads pendentes (`server.ts`, `src/services/leads.ts`, `src/components/LeadCaptureForm.tsx`, `src/pages/admin/AdminSystemTab.tsx`)** — quando o RD Station não está configurado ou falha no envio, o lead validado é salvo na fila persistente `.data/pending_leads.json` (máx. 200 itens, mesmo padrão da Fila da Sol) com `reason` (`not_configured` | `rd_error` | `webhook_error`) e o visitante recebe confirmação de sucesso normal (`rdStatus: 'saved_pending'`) — o lead foi recebido pela equipe, mesmo sem ter ido ao RD. O admin vê a contagem em **BARUK ADMIN → Integrações → Fila de Leads Pendentes**; consulta autenticada em `GET /api/leads/pending` e remoção de lead já atendido/reencaminhado em `DELETE /api/leads/pending/:id` (login Google de administrador). Configurar `RD_STATION_API_KEY` continua sendo o caminho principal — a fila é rede de segurança, não substituto. (A fila complementa o backup local do item 1: o backup registra todos os leads recebidos; a fila lista só os que ainda aguardam encaminhamento ao RD.)
 
+## 7b. Enxugamento de textos repetidos e remoção do kit UTM (09/12/2026)
+
+A pedido do gestor, após revisão do site publicado:
+
+1. **Kit de compartilhamento com UTM removido** — o componente `src/components/TeamShareKit.tsx` ("KIT DE COMPARTILHAMENTO COM UTM — Divulgue com rastreamento pronto para o RD Station") foi apagado e removido das páginas de matéria (`ArticleDetailPage.tsx`) e de empreendimento (`DevelopmentDetailPage.tsx`). Os botões simples "Compartilhar no WhatsApp" e "Copiar link" do cabeçalho da matéria foram mantidos — são links comuns, sem rastreamento. A captura invisível de UTM nos formulários (`src/services/tracking.ts`, usada para atribuir a origem do lead no RD Station) não foi mexida.
+2. **Aviso institucional reduzido a 2 lugares** — o texto completo fica só na página de Política de Privacidade (`/privacidade`); no resto do site, só uma linha curta no rodapé ("© BARUK TIGERS — Equipe comercial de corretores vinculada à VIC Engenharia"). Removidos: a caixa "Aviso Institucional & Proteção de Dados (LGPD)" do rodapé (`Layout.tsx`), o parágrafo de afiliação do hero (`HomePage.tsx`), o cartão "Privacidade e Proteção (LGPD)" e a caixa "ESCLARECIMENTO INSTITUCIONAL" da página Sobre (`AboutPage.tsx`), e a caixa "Canal LGPD" da página Contato (virou uma linha curta com link para a Política de Privacidade, `ContactPage.tsx`).
+3. **Textos encurtados** — banner de cookies (`Layout.tsx`) sem a repetição do "portal pertence exclusivamente..."; consentimento do formulário (`LeadCaptureForm.tsx`) reduzido a "Li a Política de Privacidade (LGPD) e autorizo o contato da equipe BARUK TIGERS" (o checkbox continua obrigatório e nunca pré-marcado); `vicDisclaimer` padrão em `src/data/defaults.ts` reduzido a uma linha.
+4. Verificado com `tsc --noEmit` e `npm run build`, sem erros.
+
 ### Pendente antes do lançamento (não depende só de código)
 
 - **Remover os demonstrativos:** importar o conteúdo real no BARUK ADMIN e clicar em "Remover todos os demonstrativos" — enquanto o banco estiver vazio, o site exibe os modelos marcados como "Modelo demonstrativo".
@@ -111,3 +120,14 @@ Revisão independente do código, a pedido do gestor da equipe, antes da publica
 - **Validação jurídica:** a Política de Privacidade/Cookies é uma minuta e o uso institucional da marca VIC ainda precisa de aprovação final antes de tráfego pago em escala.
 - **SEO de SPA:** o portal é React de página única; o Google precisa executar o JavaScript para indexar as matérias. O sitemap, o robots e o JSON-LD já mitigam — acompanhar a indexação após o lançamento.
 - **Bundle JavaScript:** o build de produção gera um único JS de ~1,17 MB (329 KB gzip) e o Vite avisa sobre o tamanho. Não impede o lançamento, mas vale dividir o código por rota (`import()` dinâmico) numa próxima rodada para o site abrir mais rápido no celular.
+
+## 8. Publicação — Netlify (site) + Render (servidor/API)
+
+O portal tem duas partes e cada uma mora num lugar:
+
+- **Site (visual):** Netlify, a partir do GitHub. O `netlify.toml` define o build (`npm install --legacy-peer-deps && npm run build`, pasta `dist`) e o fallback de SPA, para que links diretos como `/mercado` funcionem. O `public/_redirects` faz o mesmo fallback.
+- **Servidor (API):** o `server.ts` (leads, webhook da Sol, sitemap, robots) não roda em hospedagem estática. O `render.yaml` é o Blueprint do Render para subir o servidor como Web Service (`npx tsx server.ts`). No painel do Render, preencher as variáveis marcadas com `sync: false` — `SOL_WEBHOOK_SECRET` com o mesmo valor do AI Studio e do cofre da Sol, e as demais quando houver.
+
+Depois que o servidor estiver no ar no Render, descomentar o bloco do proxy `/api/*` no `netlify.toml` (e movê-lo para ANTES do fallback de SPA), trocando a URL pelo endereço real do Render. A partir daí, o site em `equipebaruk.netlify.app/api/*` passa a responder pelo servidor, sem mudar nada no código do front-end.
+
+Atenção: no plano gratuito do Render, os arquivos locais em `.data/` (backup de leads e Fila da Sol) se perdem a cada reinício ou republicação. É um paliativo — a migração definitiva para o Firestore continua pendente.
