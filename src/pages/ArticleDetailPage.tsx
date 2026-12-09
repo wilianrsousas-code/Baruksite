@@ -3,9 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, Check, Copy, Share2 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { SeoHead } from '../components/SeoHead';
-import { TeamShareKit } from '../components/TeamShareKit';
 import { usePortal } from '../context/PortalContext';
-import { formatPtBrDate } from '../utils/date';
 
 export function ArticleDetailPage() {
   const { slug } = useParams<{ slug: string }>();
@@ -97,7 +95,7 @@ export function ArticleDetailPage() {
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-white/70">
               <span className="font-semibold text-[#FF7900]">{article.categoryName}</span>
               <span aria-hidden="true">·</span>
-              <span className="tabular-nums">{formatPtBrDate(article.publishedAt)}</span>
+              <span className="tabular-nums">{article.publishedAt || 'Recente'}</span>
               <span aria-hidden="true">·</span>
               <span>{article.readingTimeMinutes} min de leitura</span>
               {article.isDemo && (
@@ -150,7 +148,6 @@ export function ArticleDetailPage() {
                 <SafeImage
                   src={article.coverImageUrl}
                   alt={article.title}
-                  priority
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -212,15 +209,6 @@ export function ArticleDetailPage() {
             </div>
           )}
 
-          {/* Team UTM Share Kit */}
-          <TeamShareKit
-            title={article.title}
-            summary={article.summary}
-            path={`/mercado/${article.slug}`}
-            contentType="noticia"
-            defaultCampaign={article.slug}
-          />
-
           {/* Contextual Commercial CTA */}
           <div className="bg-[#101010] text-white rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
@@ -260,7 +248,7 @@ export function ArticleDetailPage() {
             <h2 className="font-display text-xl font-extrabold text-[#101010] mb-6">
               Leia também no BARUK NEWS
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {related.map((item) => (
                 <Link
                   key={item.id}
