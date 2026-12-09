@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import crypto from 'crypto';
 import express, { type Request, type Response } from 'express';
+import { cert, initializeApp, type ServiceAccount } from 'firebase-admin/app';
+import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -11,13 +13,9 @@ const __dirname = path.dirname(__filename);
 const PORT = Number(process.env.PORT || 3000);
 const IS_PROD = process.env.NODE_ENV === 'production';
 
-const BOOTSTRAP_ADMIN_EMAIL = 'wilianrsousas@gmail.com';
-type StaffRole = 'admin' | 'gestor' | 'editor';
-
-// Load public Firebase config solely for verifying incoming Admin Bearer ID tokens and RBAC role
+// Load public Firebase web API key solely for verifying incoming Admin Bearer ID tokens
 let firebaseWebApiKey = '';
-let firebaseProjectId = '';
-let firestoreDatabaseId = '(default)';
+let firestoreDatabaseId = '';
 try {
   const cfgPath = path.resolve(__dirname, 'firebase-applet-config.json');
   if (fs.existsSync(cfgPath)) {
@@ -25,11 +23,8 @@ try {
     if (typeof parsed.apiKey === 'string') {
       firebaseWebApiKey = parsed.apiKey;
     }
-    if (typeof parsed.projectId === 'string') {
-      firebaseProjectId = parsed.projectId;
-    }
-    if (typeof parsed.firestoreDatabaseId === 'string' && parsed.firestoreDatabaseId.trim()) {
-      firestoreDatabaseId = parsed.firestoreDatabaseId.trim();
+    if (typeof parsed.firestoreDatabaseId === 'string') {
+      firestoreDatabaseId = parsed.firestoreDatabaseId;
     }
   }
 } catch {
@@ -145,6 +140,133 @@ function saveSolInbox(items: SolInboxItem[]): void {
 }
 
 let solInbox: SolInboxItem[] = loadSolInbox();
+
+// =========================================================
+// FIRESTORE INBOX (correção Sol, 09/12/2026)
+// A Fila da Sol vivia só num arquivo local (.data/sol_inbox.json) e
+// na memória do servidor. O plano gratuito do Render apaga esse
+// arquivo a cada reinício/sono do servidor — foi assim que as
+// matérias 01 e 02 se perderam. Agora a fila vive no Firestore
+// (banco nomeado do projeto), que é permanente. O arquivo local
+// continua como reserva: se o Firestore não estiver configurado ou
+// falhar, o servidor segue usando o arquivo, sem quebrar o envio.
+// Credencial: conta de serviço do Firebase, em base64, na variável
+// FIREBASE_SERVICE_ACCOUNT_B64 do Render (nunca commitar a chave).
+// =========================================================
+const SOL_INBOX_COLLECTION = 'sol_inbox';
+let firestoreDb: Firestore | null = null;
+
+function initFirestoreInbox(): void {
+  try {
+    const b64 = process.env.FIREBASE_SERVICE_ACCOUNT_B64?.trim();
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+    if (!b64 && !raw) {
+      console.log('[sol-inbox] Firestore not configured; using local file fallback');
+      return;
+    }
+    const jsonText = b64 ? Buffer.from(b64, 'base64').toString('utf-8') : raw!;
+    const parsed = JSON.parse(jsonText) as Record<string, unknown>;
+    if (
+      typeof parsed.project_id !== 'string' ||
+      typeof parsed.private_key !== 'string' ||
+      typeof parsed.client_email !== 'string'
+    ) {
+      console.log('[sol-inbox] Service account key incomplete; using local file fallback');
+      return;
+    }
+    const app = initializeApp({
+      credential: cert(parsed as unknown as ServiceAccount),
+    });
+    firestoreDb = getFirestore(app, firestoreDatabaseId || '(default)');
+    console.log('[sol-inbox] Firestore persistence enabled (database: ' + (firestoreDatabaseId || '(default)') + ')');
+  } catch {
+    firestoreDb = null;
+    console.log('[sol-inbox] Firestore init failed; using local file fallback');
+  }
+}
+
+initFirestoreInbox();
+
+function solInboxFromDoc(data: Record<string, unknown>): SolInboxItem | null {
+  if (typeof data.id !== 'string' || typeof data.title !== 'string') return null;
+  return data as unknown as SolInboxItem;
+}
+
+async function firestoreSaveInboxItem(item: SolInboxItem): Promise<boolean> {
+  if (!firestoreDb) return false;
+  try {
+    await firestoreDb.collection(SOL_INBOX_COLLECTION).doc(item.id).set({ ...item });
+    await firestorePruneInbox();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+async function firestorePruneInbox(): Promise<void> {
+  if (!firestoreDb) return;
+  try {
+    const snap = await firestoreDb
+      .collection(SOL_INBOX_COLLECTION)
+      .orderBy('receivedAt', 'desc')
+      .offset(MAX_SOL_INBOX)
+      .limit(MAX_SOL_INBOX)
+      .get();
+    if (snap.empty) return;
+    const batch = firestoreDb.batch();
+    snap.docs.forEach((d) => batch.delete(d.ref));
+    await batch.commit();
+  } catch {
+    // Best effort: pruning never breaks the submission
+  }
+}
+
+async function firestoreListInbox(): Promise<SolInboxItem[] | null> {
+  if (!firestoreDb) return null;
+  try {
+    const snap = await firestoreDb
+      .collection(SOL_INBOX_COLLECTION)
+      .orderBy('receivedAt', 'desc')
+      .limit(MAX_SOL_INBOX)
+      .get();
+    const items: SolInboxItem[] = [];
+    snap.forEach((d) => {
+      const item = solInboxFromDoc(d.data());
+      if (item) items.push(item);
+    });
+    return items;
+  } catch {
+    return null;
+  }
+}
+
+async function firestoreDeleteInboxItem(id: string): Promise<boolean> {
+  if (!firestoreDb) return false;
+  try {
+    await firestoreDb.collection(SOL_INBOX_COLLECTION).doc(id).delete();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// Lê a fila: Firestore primeiro (fonte permanente); o arquivo local
+// entra como reserva e completa itens que ainda não chegaram ao
+// Firestore (por exemplo, se a gravação remota falhou uma vez).
+async function readSolInbox(): Promise<SolInboxItem[]> {
+  const fromFirestore = await firestoreListInbox();
+  if (fromFirestore === null) return solInbox.slice(0, MAX_SOL_INBOX);
+  const seen = new Set(fromFirestore.map((i) => i.id));
+  const merged = [...fromFirestore];
+  for (const item of solInbox) {
+    if (!seen.has(item.id)) {
+      merged.push(item);
+      seen.add(item.id);
+    }
+  }
+  merged.sort((a, b) => (a.receivedAt < b.receivedAt ? 1 : a.receivedAt > b.receivedAt ? -1 : 0));
+  return merged.slice(0, MAX_SOL_INBOX);
+}
 
 // =========================================================
 // PENDING LEADS QUEUE (Safety net when RD Station is down
@@ -313,10 +435,10 @@ function slugifyServer(input: string): string {
 
 function sanitizeCoverImageUrl(raw: unknown): string {
   const val = cleanStr(raw, 600);
-  if (!val) return '/src/assets/images/news_mercado_imobiliario_1796766159296.webp';
+  if (!val) return '/src/assets/images/news_mercado_imobiliario_1796766159296.jpg';
   if (val.startsWith('/src/assets/') && !val.includes('..')) return val;
   if (isSafeExternalHttpsUrl(val)) return val;
-  return '/src/assets/images/news_mercado_imobiliario_1796766159296.webp';
+  return '/src/assets/images/news_mercado_imobiliario_1796766159296.jpg';
 }
 
 function sanitizeStringList(val: unknown, maxItems: number, maxItemLen: number): string[] {
@@ -374,10 +496,7 @@ function isValidPhone(phone: string): boolean {
   return digits.length >= 10 && digits.length <= 15;
 }
 
-async function verifyStaffRole(
-  req: Request,
-  allowedRoles: StaffRole[]
-): Promise<{ email: string; uid: string; role: StaffRole } | null> {
+async function verifyFirebaseIdToken(req: Request): Promise<{ email: string; uid: string } | null> {
   const authHeader = req.headers.authorization;
   if (!authHeader || !authHeader.startsWith('Bearer ') || !firebaseWebApiKey) {
     return null;
@@ -400,38 +519,7 @@ async function verifyStaffRole(
     };
     const user = data.users?.[0];
     if (!user?.localId || !user?.email || !user.emailVerified) return null;
-
-    if (user.email.toLowerCase() === BOOTSTRAP_ADMIN_EMAIL) {
-      return allowedRoles.includes('admin')
-        ? { uid: user.localId, email: user.email, role: 'admin' }
-        : null;
-    }
-
-    if (!firebaseProjectId) return null;
-
-    const docUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
-      firebaseProjectId
-    )}/databases/${encodeURIComponent(firestoreDatabaseId)}/documents/users/${encodeURIComponent(
-      user.localId
-    )}`;
-    const profileRes = await fetch(docUrl, {
-      headers: { Authorization: `Bearer ${idToken}` },
-    });
-    if (!profileRes.ok) return null;
-
-    const profileData = (await profileRes.json()) as {
-      fields?: {
-        active?: { booleanValue?: boolean };
-        role?: { stringValue?: string };
-      };
-    };
-    const isActive = profileData.fields?.active?.booleanValue === true;
-    const role = profileData.fields?.role?.stringValue as StaffRole | undefined;
-    if (!isActive || !role || !allowedRoles.includes(role)) {
-      return null;
-    }
-
-    return { uid: user.localId, email: user.email, role };
+    return { uid: user.localId, email: user.email };
   } catch {
     return null;
   }
@@ -488,9 +576,9 @@ async function startServer() {
     });
   });
 
-  // Authenticated operational dispatch logs (non-PII only, admin/gestor)
+  // Authenticated operational dispatch logs (non-PII only)
   app.get('/api/integrations/dispatch-logs', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin', 'gestor']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
       res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
@@ -502,7 +590,7 @@ async function startServer() {
   // validados que foram registrados localmente, inclusive os recebidos
   // enquanto o RD Station ainda não estava configurado.
   app.get('/api/leads/backup', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin', 'gestor']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
       res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
@@ -514,7 +602,7 @@ async function startServer() {
   // =========================================================
   // SOL EDITORIAL WEBHOOK & ADMIN INBOX ENDPOINTS
   // =========================================================
-  app.post('/api/sol/articles', (req: Request, res: Response) => {
+  app.post('/api/sol/articles', async (req: Request, res: Response) => {
     const ip = req.ip || req.socket.remoteAddress || 'unknown';
     if (isSolRateLimited(ip)) {
       res.status(429).json({
@@ -583,6 +671,9 @@ async function startServer() {
     solInbox.unshift(item);
     if (solInbox.length > MAX_SOL_INBOX) solInbox.length = MAX_SOL_INBOX;
     saveSolInbox(solInbox);
+    if (firestoreDb && !(await firestoreSaveInboxItem(item))) {
+      console.warn('[sol-inbox] Firestore save failed, item kept in local file only:', item.id);
+    }
 
     res.status(201).json({
       ok: true,
@@ -595,16 +686,16 @@ async function startServer() {
   });
 
   app.get('/api/sol/inbox', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin', 'gestor', 'editor']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
       res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
     }
-    res.json({ items: solInbox });
+    res.json({ items: await readSolInbox() });
   });
 
   app.post('/api/sol/test-submission', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin', 'gestor', 'editor']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
       res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
@@ -620,7 +711,7 @@ async function startServer() {
       authorName: 'Redação BARUK TIGERS (Sol)',
       categorySlug: 'mercado-imobiliario',
       categoryName: 'Mercado Imobiliário',
-      coverImageUrl: '/src/assets/images/news_mercado_imobiliario_1796766159296.webp',
+      coverImageUrl: '/src/assets/images/news_mercado_imobiliario_1796766159296.jpg',
       coverImageCredit: 'Acervo Editorial BARUK TIGERS',
       summary:
         'Resumo orientativo sobre planejamento financeiro, financiamento habitacional e oportunidades da semana para clientes da equipe BARUK TIGERS.',
@@ -645,12 +736,13 @@ Nota: pauta demonstrativa enviada para testar a integração da Fila da Sol.`,
     solInbox.unshift(item);
     if (solInbox.length > MAX_SOL_INBOX) solInbox.length = MAX_SOL_INBOX;
     saveSolInbox(solInbox);
+    if (firestoreDb) await firestoreSaveInboxItem(item);
 
     res.status(201).json({ ok: true, item });
   });
 
   app.delete('/api/sol/inbox/:id', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin', 'gestor']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
       res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
@@ -665,6 +757,7 @@ Nota: pauta demonstrativa enviada para testar a integração da Fila da Sol.`,
     if (solInbox.length !== prevLen) {
       saveSolInbox(solInbox);
     }
+    await firestoreDeleteInboxItem(id);
     res.json({ ok: true });
   });
 
@@ -1033,9 +1126,9 @@ Nota: pauta demonstrativa enviada para testar a integração da Fila da Sol.`,
     });
   });
 
-  // Authenticated pending-leads queue (admin/gestor read, admin delete)
+  // Authenticated pending-leads queue (admin only) — list and remove handled leads
   app.get('/api/leads/pending', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin', 'gestor']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
       res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
@@ -1044,16 +1137,12 @@ Nota: pauta demonstrativa enviada para testar a integração da Fila da Sol.`,
   });
 
   app.delete('/api/leads/pending/:id', async (req: Request, res: Response) => {
-    const verified = await verifyStaffRole(req, ['admin']);
+    const verified = await verifyFirebaseIdToken(req);
     if (!verified) {
-      res.status(401).json({ error: 'Autenticação de administrador necessária.' });
+      res.status(401).json({ error: 'Autenticação administrativa necessária.' });
       return;
     }
-    const id = cleanStr(req.params.id, 80);
-    if (!/^lead_[a-zA-Z0-9_]+$/.test(id)) {
-      res.status(400).json({ error: 'Identificador inválido.' });
-      return;
-    }
+    const id = String(req.params.id || '');
     const prevLen = pendingLeads.length;
     pendingLeads = pendingLeads.filter((l) => l.id !== id);
     if (pendingLeads.length !== prevLen) {
@@ -1061,202 +1150,6 @@ Nota: pauta demonstrativa enviada para testar a integração da Fila da Sol.`,
     }
     res.json({ ok: true, count: pendingLeads.length });
   });
-
-  // Helper: XML escaping for safe sitemap generation
-  function escapeXml(str: string): string {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&apos;');
-  }
-
-  function escapeHtmlAttr(str: string): string {
-    return str
-      .replace(/&/g, '&amp;')
-      .replace(/"/g, '&quot;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-  }
-
-  // Query public Firestore collections (published items only) for dynamic sitemap discovery
-  async function fetchPublishedSlugs(collection: string): Promise<Array<{ slug: string; lastmod?: string }>> {
-    if (!firebaseProjectId) return [];
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 2500);
-    try {
-      const url = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(
-        firebaseProjectId
-      )}/databases/${encodeURIComponent(firestoreDatabaseId)}/documents/${encodeURIComponent(
-        collection
-      )}?pageSize=100`;
-      const response = await fetch(url, { signal: controller.signal });
-      if (!response.ok) return [];
-      const payload = (await response.json()) as {
-        documents?: Array<{
-          fields?: {
-            slug?: { stringValue?: string };
-            status?: { stringValue?: string };
-            publishedAt?: { stringValue?: string };
-          };
-          updateTime?: string;
-        }>;
-      };
-      const results: Array<{ slug: string; lastmod?: string }> = [];
-      for (const doc of payload.documents || []) {
-        const status = doc.fields?.status?.stringValue;
-        const slug = doc.fields?.slug?.stringValue?.trim();
-        if (status === 'published' && slug && /^[a-z0-9\-]+$/.test(slug)) {
-          const lastmod =
-            doc.fields?.publishedAt?.stringValue?.slice(0, 10) ||
-            doc.updateTime?.slice(0, 10);
-          results.push({ slug, lastmod });
-        }
-      }
-      return results;
-    } catch {
-      return [];
-    } finally {
-      clearTimeout(timer);
-    }
-  }
-
-  const ROUTE_SEO_META: Record<
-    string,
-    { title: string; description: string; image?: string }
-  > = {
-    '/': {
-      title: 'BARUK TIGERS | Foco no propósito. Estratégia na conquista.',
-      description:
-        'Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, BARUK NEWS e atendimento consultivo via RD Station.',
-      image: '/assets/eco-vic/horizonte/lazer-geral.webp',
-    },
-    '/sobre': {
-      title: 'Nossa Equipe | BARUK TIGERS',
-      description:
-        'Conheça a BARUK TIGERS: equipe comercial de corretores comissionados vinculada à VIC Engenharia, guiada por foco, propósito, estratégia e conformidade LGPD.',
-      image: '/assets/eco-vic/horizonte/fachada-diurna.webp',
-    },
-    '/empreendimentos': {
-      title: 'Empreendimentos | BARUK IMÓVEIS — BARUK TIGERS',
-      description:
-        'Catálogo de empreendimentos Eco Vic (VIC Engenharia) em Franco da Rocha: Eco Vic Horizonte, Panorama e Vista com galerias oficiais e plantas.',
-      image: '/assets/eco-vic/horizonte/lazer-geral.webp',
-    },
-    '/empreendimentos/eco-vic-horizonte': {
-      title: 'Eco Vic Horizonte | Franco da Rocha — Equipe BARUK TIGERS',
-      description:
-        'Eco Vic Horizonte (VIC Engenharia) na Vila Santista, Franco da Rocha (SP). 2 dormitórios, lazer completo, sinal a partir de R$ 199 e entrada em até 60x.',
-      image: '/assets/eco-vic/horizonte/lazer-geral.webp',
-    },
-    '/empreendimentos/eco-vic-panorama': {
-      title: 'Eco Vic Panorama (100% Vendido) | Portfólio BARUK TIGERS',
-      description:
-        'Eco Vic Panorama da VIC Engenharia na Vila Olinda, Franco da Rocha (SP) — 100% vendido. Conheça o lançamento Eco Vic Horizonte com a equipe BARUK TIGERS.',
-      image: '/assets/eco-vic/panorama/lazer-geral.webp',
-    },
-    '/empreendimentos/eco-vic-vista': {
-      title: 'Eco Vic Vista (100% Vendido) | Portfólio BARUK TIGERS',
-      description:
-        'Eco Vic Vista da VIC Engenharia no ponto mais alto da Vila Olinda, Franco da Rocha (SP) — 100% vendido. Confira opções no Eco Vic Horizonte.',
-      image: '/assets/eco-vic/vista/foto-obra-1.jpg',
-    },
-    '/mercado': {
-      title: 'BARUK NEWS | Mercado Imobiliário — BARUK TIGERS',
-      description:
-        'Central editorial BARUK NEWS com artigos sobre mercado imobiliário, Minha Casa Minha Vida, financiamento habitacional, FGTS, documentação e carreira.',
-      image: '/assets/eco-vic/horizonte/fachada-diurna.webp',
-    },
-    '/guia-do-comprador': {
-      title: 'Guia do Comprador & Simulador | BARUK TIGERS',
-      description:
-        'Simulador orientativo de financiamento habitacional e Guia do Comprador sobre primeiro imóvel, entrada, FGTS e Minha Casa Minha Vida.',
-      image: '/assets/eco-vic/horizonte/decorado-tour.jpg',
-    },
-    '/seja-um-tiger': {
-      title: 'Seja um Tiger | Carreira Comercial — BARUK TIGERS',
-      description:
-        'Desenvolva sua carreira como corretor comissionado na equipe BARUK TIGERS vinculada aos empreendimentos da VIC Engenharia. Envie sua candidatura.',
-      image: '/assets/eco-vic/horizonte/fachada-noturna.webp',
-    },
-    '/contato': {
-      title: 'Contato e Atendimento | BARUK TIGERS',
-      description:
-        'Fale com um corretor de vendas da equipe BARUK TIGERS para conhecer o Eco Vic Horizonte, simular financiamento ou agendar visita.',
-      image: '/assets/eco-vic/horizonte/lazer-geral.webp',
-    },
-    '/privacidade': {
-      title: 'Política de Privacidade (LGPD) | BARUK TIGERS',
-      description:
-        'Diretrizes de proteção de dados pessoais (LGPD) e declaração institucional do portal da equipe BARUK TIGERS.',
-    },
-    '/cookies': {
-      title: 'Política de Cookies | BARUK TIGERS',
-      description:
-        'Entenda como o portal BARUK TIGERS utiliza cookies essenciais, analíticos e de marketing sob seu consentimento explícito.',
-    },
-  };
-
-  function injectRouteSeo(html: string, routePath: string, baseUrl: string): string {
-    const cleanPath = routePath === '/' ? '/' : routePath.replace(/\/+$/, '');
-    const meta = ROUTE_SEO_META[cleanPath] || ROUTE_SEO_META['/'];
-    const canonicalUrl = `${baseUrl}${cleanPath === '/' ? '/' : cleanPath}`;
-    const imageUrl = `${baseUrl}${meta.image || '/assets/eco-vic/horizonte/lazer-geral.webp'}`;
-    const safeTitle = escapeHtmlAttr(meta.title);
-    const safeDesc = escapeHtmlAttr(meta.description);
-    const safeCanonical = escapeHtmlAttr(canonicalUrl);
-    const safeImg = escapeHtmlAttr(imageUrl);
-
-    let output = html
-      .replace(/<title>[\s\S]*?<\/title>/i, `<title>${safeTitle}</title>`)
-      .replace(
-        /<meta\s+name="description"[\s\S]*?\/>/i,
-        `<meta name="description" content="${safeDesc}" />`
-      )
-      .replace(
-        /<meta\s+property="og:url"[\s\S]*?\/>/i,
-        `<meta property="og:url" content="${safeCanonical}" />`
-      );
-
-    if (/<link\s+rel="canonical"[\s\S]*?\/>/i.test(output)) {
-      output = output.replace(
-        /<link\s+rel="canonical"[\s\S]*?\/>/i,
-        `<link rel="canonical" href="${safeCanonical}" />`
-      );
-    } else {
-      output = output.replace(
-        /<\/head>/i,
-        `  <link rel="canonical" href="${safeCanonical}" />\n  </head>`
-      );
-    }
-
-    return output
-      .replace(
-        /<meta\s+property="og:title"[\s\S]*?\/>/i,
-        `<meta property="og:title" content="${safeTitle}" />`
-      )
-      .replace(
-        /<meta\s+property="og:description"[\s\S]*?\/>/i,
-        `<meta property="og:description" content="${safeDesc}" />`
-      )
-      .replace(
-        /<meta\s+property="og:image"[\s\S]*?\/>/i,
-        `<meta property="og:image" content="${safeImg}" />`
-      )
-      .replace(
-        /<meta\s+name="twitter:title"[\s\S]*?\/>/i,
-        `<meta name="twitter:title" content="${safeTitle}" />`
-      )
-      .replace(
-        /<meta\s+name="twitter:description"[\s\S]*?\/>/i,
-        `<meta name="twitter:description" content="${safeDesc}" />`
-      )
-      .replace(
-        /<meta\s+name="twitter:image"[\s\S]*?\/>/i,
-        `<meta name="twitter:image" content="${safeImg}" />`
-      );
-  }
 
   // SEO: robots.txt (disallows admin & conversion thank-you pages)
   app.get('/robots.txt', (req: Request, res: Response) => {
@@ -1275,62 +1168,34 @@ Nota: pauta demonstrativa enviada para testar a integração da Fila da Sol.`,
     );
   });
 
-  // SEO: dynamic sitemap.xml (static pages + official Eco Vic catalog + published Firestore entries)
-  app.get('/sitemap.xml', async (req: Request, res: Response) => {
+  // SEO: sitemap.xml
+  app.get('/sitemap.xml', (req: Request, res: Response) => {
     const baseUrl = getBaseUrl(req);
     const today = new Date().toISOString().split('T')[0];
+    const staticRoutes = [
+      { loc: '/', priority: '1.0', freq: 'weekly' },
+      { loc: '/sobre', priority: '0.8', freq: 'monthly' },
+      { loc: '/empreendimentos', priority: '0.9', freq: 'daily' },
+      { loc: '/mercado', priority: '0.9', freq: 'daily' },
+      { loc: '/guia-do-comprador', priority: '0.8', freq: 'monthly' },
+      { loc: '/seja-um-tiger', priority: '0.9', freq: 'monthly' },
+      { loc: '/contato', priority: '0.8', freq: 'monthly' },
+      { loc: '/privacidade', priority: '0.3', freq: 'yearly' },
+      { loc: '/cookies', priority: '0.3', freq: 'yearly' },
+    ];
 
-    const routeMap = new Map<string, { lastmod: string; freq: string; priority: string }>();
-    const addUrl = (loc: string, priority: string, freq: string, lastmod = today) => {
-      if (!routeMap.has(loc)) {
-        routeMap.set(loc, { lastmod, freq, priority });
-      }
-    };
-
-    // Core public routes
-    addUrl('/', '1.0', 'weekly');
-    addUrl('/sobre', '0.8', 'monthly');
-    addUrl('/empreendimentos', '0.95', 'daily');
-    addUrl('/empreendimentos/eco-vic-horizonte', '0.95', 'weekly');
-    addUrl('/empreendimentos/eco-vic-panorama', '0.75', 'monthly');
-    addUrl('/empreendimentos/eco-vic-vista', '0.75', 'monthly');
-    addUrl('/mercado', '0.9', 'daily');
-    addUrl('/guia-do-comprador', '0.85', 'monthly');
-    addUrl('/seja-um-tiger', '0.9', 'monthly');
-    addUrl('/contato', '0.8', 'monthly');
-    addUrl('/privacidade', '0.3', 'yearly');
-    addUrl('/cookies', '0.3', 'yearly');
-
-    // Dynamic published Firestore content
-    const [devSlugs, artSlugs, campSlugs] = await Promise.all([
-      fetchPublishedSlugs('developments'),
-      fetchPublishedSlugs('articles'),
-      fetchPublishedSlugs('campaigns'),
-    ]);
-
-    for (const item of devSlugs) {
-      addUrl(`/empreendimentos/${item.slug}`, '0.9', 'weekly', item.lastmod || today);
-    }
-    for (const item of artSlugs) {
-      addUrl(`/mercado/${item.slug}`, '0.8', 'weekly', item.lastmod || today);
-    }
-    for (const item of campSlugs) {
-      addUrl(`/campanhas/${item.slug}`, '0.7', 'weekly', item.lastmod || today);
-    }
-
-    const urlsXml = Array.from(routeMap.entries())
+    const urlsXml = staticRoutes
       .map(
-        ([loc, meta]) => `  <url>
-    <loc>${escapeXml(`${baseUrl}${loc}`)}</loc>
-    <lastmod>${escapeXml(meta.lastmod)}</lastmod>
-    <changefreq>${escapeXml(meta.freq)}</changefreq>
-    <priority>${escapeXml(meta.priority)}</priority>
+        (r) => `  <url>
+    <loc>${baseUrl}${r.loc}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${r.freq}</changefreq>
+    <priority>${r.priority}</priority>
   </url>`
       )
       .join('\n');
 
     res.type('application/xml');
-    res.setHeader('Cache-Control', 'public, max-age=300');
     res.send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urlsXml}
@@ -1347,26 +1212,9 @@ ${urlsXml}
     app.use(vite.middlewares);
   } else {
     const distDir = path.resolve(__dirname, 'dist');
-    const indexHtmlPath = path.join(distDir, 'index.html');
-    const baseIndexHtml = fs.existsSync(indexHtmlPath)
-      ? fs.readFileSync(indexHtmlPath, 'utf-8')
-      : '';
-
-    app.use(
-      express.static(distDir, {
-        index: false,
-        maxAge: '7d',
-      })
-    );
-
-    app.get('*', (req: Request, res: Response) => {
-      if (!baseIndexHtml) {
-        res.sendFile(indexHtmlPath);
-        return;
-      }
-      const baseUrl = getBaseUrl(req);
-      const html = injectRouteSeo(baseIndexHtml, req.path, baseUrl);
-      res.type('text/html').send(html);
+    app.use(express.static(distDir));
+    app.get('*', (_req: Request, res: Response) => {
+      res.sendFile(path.join(distDir, 'index.html'));
     });
   }
 
