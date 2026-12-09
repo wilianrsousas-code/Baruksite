@@ -1,8 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Compass, ShieldCheck, Target } from 'lucide-react';
+import { ArrowRight, Building2, Compass, Target } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { SeoHead } from '../components/SeoHead';
-import { usePortal } from '../context/PortalContext';
 import { BRAND_IMAGES } from '../data/defaults';
 
 const DNA_VALUES = [
@@ -38,17 +37,9 @@ const OPERATION_PILLARS = [
     description:
       'Nossos formulários e campanhas digitais são integrados ao RD Station Marketing, garantindo organização, agilidade no retorno e separação rigorosa entre clientes e candidatos.',
   },
-  {
-    icon: ShieldCheck,
-    title: 'Privacidade e Proteção (LGPD)',
-    description:
-      'Em conformidade com a Lei Geral de Proteção de Dados (LGPD), protegemos os dados pessoais dos nossos profissionais e não exibimos nomes individuais, fotos pessoais ou registros profissionais de corretores nesta página.',
-  },
 ];
 
 export function AboutPage() {
-  const { siteSettings } = usePortal();
-
   return (
     <>
       <SeoHead
@@ -110,11 +101,10 @@ export function AboutPage() {
             </div>
 
             <div className="lg:col-span-6">
-              <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px] rounded-lg overflow-hidden border border-neutral-200 bg-[#101010]">
+              <div className="h-full min-h-[320px] rounded-lg overflow-hidden border border-neutral-200 bg-[#101010]">
                 <SafeImage
                   src={BRAND_IMAGES.recruitmentTiger}
                   alt="Tigre em obsidiana — identidade visual da equipe comercial BARUK TIGERS"
-                  priority
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -187,24 +177,6 @@ export function AboutPage() {
                 </div>
               );
             })}
-          </div>
-
-          <div className="bg-[#101010] text-white rounded-lg p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-2 max-w-3xl">
-              <p className="text-xs font-semibold tracking-[0.14em] text-[#FF7900]">
-                ESCLARECIMENTO INSTITUCIONAL
-              </p>
-              <p className="text-sm text-white/85 leading-relaxed">
-                {siteSettings.vicDisclaimer}
-              </p>
-            </div>
-            <Link
-              to="/contato"
-              className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold bg-[#FF7900] hover:bg-[#FF5100] text-white rounded-md transition-colors whitespace-nowrap shrink-0"
-            >
-              Fale com a equipe
-              <ArrowRight className="w-4 h-4" />
-            </Link>
           </div>
         </div>
       </section>
