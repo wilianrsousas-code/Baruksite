@@ -5,6 +5,7 @@ import {
   Check,
   ChevronLeft,
   ChevronRight,
+  ExternalLink,
   MapPin,
   Maximize2,
   MessageCircle,
@@ -253,6 +254,29 @@ export function DevelopmentDetailPage() {
                 {dev.description}
               </div>
             </div>
+
+            {/* Construction Progress Link (official VIC page) */}
+            {dev.constructionProgressUrl && isSafeHttpUrl(dev.constructionProgressUrl) && (
+              <div className="p-5 bg-[#F5F5F5] border border-neutral-200 rounded-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <p className="font-display text-base font-bold text-[#101010]">
+                    Acompanhar a obra
+                  </p>
+                  <p className="text-xs text-neutral-500 mt-1 leading-relaxed">
+                    Consulte as informações oficiais do empreendimento na página da VIC Engenharia.
+                  </p>
+                </div>
+                <a
+                  href={dev.constructionProgressUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-bold bg-[#101010] hover:bg-[#FF7900] text-white rounded-md transition-colors whitespace-nowrap shrink-0"
+                >
+                  Acompanhar a obra — página oficial do empreendimento (VIC Engenharia)
+                  <ExternalLink className="w-4 h-4" />
+                </a>
+              </div>
+            )}
 
             {/* Official Gallery, Real Photos & Floor Plans */}
             {gallery.length > 0 && (
