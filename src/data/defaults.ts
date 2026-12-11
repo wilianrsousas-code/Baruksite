@@ -163,6 +163,8 @@ export const DEMO_DEVELOPMENTS: Development[] = [
       'O Eco Vic Horizonte é o lançamento destaque da linha Eco Vic em Franco da Rocha (SP), localizado na Av. Prefeito Ângelo Celeguim, na Vila Santista — com acesso prático ao centro comercial, estação de trem da CPTM, Shopping Franco da Rocha e áreas verdes.\n\nProjetado como condomínio fechado de apartamentos de 2 dormitórios (a partir de 37 m²), com opções de varanda, unidades térreo/garden e plantas PCD conforme disponibilidade, o projeto combina acabamento funcional, preparação para minimarket, controle de acesso por biometria e lazer completo entregue equipado e decorado.\n\nSinal a partir de R$ 199 e entrada em até 60x, conforme condições vigentes. Converse com um corretor da equipe BARUK TIGERS para consultar plantas oficiais, disponibilidade atualizada de unidades, uso de FGTS e condições vigentes de financiamento.',
     coverImageUrl: BRAND_IMAGES.ecoVicHorizonte,
     videoUrl: '',
+    constructionProgressUrl:
+      'https://vicengenharia.com.br/empreendimentos/eco-vic-horizonte/',
     mapEmbedUrl: '',
     locationNotes:
       'Av. Prefeito Ângelo Celeguim, Vila Santista — Franco da Rocha (SP), próximo ao centro, estação CPTM e Shopping Franco da Rocha.',
