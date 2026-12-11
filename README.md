@@ -110,6 +110,16 @@ A pedido do gestor, após revisão do site publicado:
 3. **Textos encurtados** — banner de cookies (`Layout.tsx`) sem a repetição do "portal pertence exclusivamente..."; consentimento do formulário (`LeadCaptureForm.tsx`) reduzido a "Li a Política de Privacidade (LGPD) e autorizo o contato da equipe BARUK TIGERS" (o checkbox continua obrigatório e nunca pré-marcado); `vicDisclaimer` padrão em `src/data/defaults.ts` reduzido a uma linha.
 4. Verificado com `tsc --noEmit` e `npm run build`, sem erros.
 
+## 7c. Nova aba Minha Casa Minha Vida, Seja um Tiger com texto do gerente e link "Acompanhar a obra" (10/12/2026)
+
+A pedido do gestor da equipe:
+
+1. **Nova página Minha Casa Minha Vida (`src/pages/MinhaCasaMinhaVidaPage.tsx`, rota `/minha-casa-minha-vida`)** — faixas e tetos vigentes em dezembro de 2026 (Portaria MCID nº 333), juros por faixa (Faixa 4: 10% a.a. nominal, até 35 anos; Faixa 3: ~8,16% a.a.; subsidiadas a partir de 4% a.a.), FGTS, contexto da Selic em 13,75% a.a. (Copom 09/12/2026, unanimidade, segunda manutenção seguida), passo a passo em 5 passos, bloco Eco Vic Horizonte e CTA para o simulador (`/guia-do-comprador#simulador`) e para o contato. Avisos de "consulte as condições vigentes na Caixa" e de que nada garante aprovação de crédito. Link no menu principal e no rodapé (`Layout.tsx`).
+2. **Seja um Tiger com o texto do gerente (`src/pages/RecruitmentPage.tsx`)** — hero "Comissão de até 3%. Seu CRECI com a gente.", blocos "Por que ser um Tiger", "Faça a conta" (exemplo de R$ 8.500 sobre venda de R$ 283 mil) e "Como entrar (3 passos)", chamada final e nota legal em fonte legível. O botão de WhatsApp da gestão saiu do hero (o WhatsApp flutuante do site continua). Formulário `#candidatura` e FAQ mantidos como estavam.
+3. **Link "Acompanhar a obra" no Eco Vic Horizonte** — novo campo opcional `constructionProgressUrl` no tipo `Development` (`src/types/baruk.ts`) e preenchido só no Eco Vic Horizonte (`src/data/defaults.ts`) com a página oficial do empreendimento na VIC Engenharia. A página de detalhe (`DevelopmentDetailPage.tsx`) exibe o link, com o mesmo padrão de segurança do `videoUrl`, abrindo em nova aba. Não há URL pública específica de evolução de obra — o destino é a página oficial do empreendimento.
+4. **Pendente:** a rota `/minha-casa-minha-vida` ainda não está no sitemap — adicionar à lista `staticRoutes` em `server.ts` (o arquivo não foi alterado nesta rodada). Se o gerente tiver um link específico do portal do cliente VIC para acompanhar a obra, trocar o valor de `constructionProgressUrl`.
+5. Verificado com `tsc --noEmit` e `npm run build`, sem erros.
+
 ### Pendente antes do lançamento (não depende só de código)
 
 - **Remover os demonstrativos:** importar o conteúdo real no BARUK ADMIN e clicar em "Remover todos os demonstrativos" — enquanto o banco estiver vazio, o site exibe os modelos marcados como "Modelo demonstrativo".
