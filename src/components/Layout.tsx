@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   { label: 'Nossa Equipe', to: '/sobre' },
   { label: 'Empreendimentos', to: '/empreendimentos' },
   { label: 'Mercado Imobiliário', to: '/mercado' },
+  { label: 'Minha Casa Minha Vida', to: '/minha-casa-minha-vida' },
   { label: 'Seja um Tiger', to: '/seja-um-tiger' },
   { label: 'Contato', to: '/contato' },
 ];
@@ -181,6 +182,11 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 <li>
                   <Link to="/guia-do-comprador" className="hover:text-white transition-colors">
                     Guia do Comprador
+                  </Link>
+                </li>
+                <li>
+                  <Link to="/minha-casa-minha-vida" className="hover:text-white transition-colors">
+                    Minha Casa Minha Vida
                   </Link>
                 </li>
               </ul>
