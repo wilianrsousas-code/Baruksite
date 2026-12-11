@@ -58,6 +58,7 @@ export interface Development {
   description: string;
   coverImageUrl: string;
   videoUrl?: string;
+  constructionProgressUrl?: string;
   mapEmbedUrl?: string;
   locationNotes?: string;
   highlights?: string[];
