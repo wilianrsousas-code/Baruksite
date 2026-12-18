@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Building2, Compass, Target } from 'lucide-react';
+import { ArrowRight, Building2, Target } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { SeoHead } from '../components/SeoHead';
 import { BRAND_IMAGES } from '../data/defaults';
@@ -30,12 +30,6 @@ const OPERATION_PILLARS = [
     title: 'Processo, Foco e Resultado',
     description:
       'Trabalhamos com método comercial estruturado, atendimento consultivo transparente e clareza em todas as etapas da jornada de aquisição do imóvel.',
-  },
-  {
-    icon: Compass,
-    title: 'Captação Integrada ao RD Station',
-    description:
-      'Nossos formulários e campanhas digitais são integrados ao RD Station Marketing, garantindo organização, agilidade no retorno e separação rigorosa entre clientes e candidatos.',
   },
 ];
 
@@ -74,37 +68,44 @@ export function AboutPage() {
             <div className="lg:col-span-6 space-y-5">
               <p className="text-xs font-semibold text-[#FF7900]">Manifesto da Equipe</p>
               <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-[#101010]">
-                Somos a equipe comercial BARUK TIGERS.
+                Somos a BARUK TIGERS.
               </h2>
               <div className="space-y-4 text-sm sm:text-base text-neutral-700 leading-relaxed">
                 <p>
-                  Somos movidos por propósito, direcionados pelo foco, guiados pela estratégia e
-                  comprometidos com resultados concretos.
+                  Somos a equipe comercial de corretores dos empreendimentos da VIC Engenharia.
+                  Chegamos ao mercado com uma convicção simples: toda grande conquista começa com
+                  uma decisão clara.
                 </p>
                 <p>
-                  Acreditamos que cada conquista começa com uma decisão clara, cada oportunidade
-                  exige preparação técnica e cada projeto de moradia merece ser tratado com
-                  responsabilidade e transparência.
+                  Por isso, preparamos cada corretor para atender com método, informação correta e
+                  transparência. Para quem vai comprar, isso significa segurança para decidir. Para
+                  quem quer entrar no mercado, significa um caminho com estrutura, treinamento e
+                  apoio.
                 </p>
                 <p>
-                  Atuamos como uma equipe de corretores comissionados dedicada aos empreendimentos
-                  da VIC Engenharia, conectando clientes às informações certas com apoio de
-                  atendimento estruturado e ferramentas digitais integradas ao RD Station. Este
-                  portal é uma iniciativa comercial da equipe e não representa o site corporativo ou
-                  o RH da VIC Engenharia.
+                  Tratamos cada projeto de moradia com a responsabilidade que ele merece, porque por
+                  trás de cada contrato existe a história de uma família.
                 </p>
-                <p>
-                  Nossa força está na união. Nossa direção está no foco e no propósito. Nossa
-                  conquista está na disciplina e na execução.
+                <p className="font-semibold text-[#101010]">
+                  Nossa força está na união. Nossa direção, no propósito. Nossos resultados, na
+                  disciplina.
+                </p>
+              </div>
+
+              <div className="p-4 bg-[#F5F5F5] border border-neutral-200 rounded-md">
+                <p className="text-xs sm:text-[13px] text-neutral-700 leading-relaxed">
+                  Este portal é uma iniciativa comercial da equipe BARUK TIGERS e não representa o
+                  site corporativo nem o RH da VIC Engenharia.
                 </p>
               </div>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="h-full min-h-[320px] rounded-lg overflow-hidden border border-neutral-200 bg-[#101010]">
+              <div className="aspect-[16/10] lg:aspect-auto lg:h-full lg:min-h-[340px] rounded-lg overflow-hidden border border-neutral-200 bg-[#101010]">
                 <SafeImage
                   src={BRAND_IMAGES.recruitmentTiger}
                   alt="Tigre em obsidiana — identidade visual da equipe comercial BARUK TIGERS"
+                  priority
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -161,7 +162,7 @@ export function AboutPage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {OPERATION_PILLARS.map((pillar) => {
               const Icon = pillar.icon;
               return (

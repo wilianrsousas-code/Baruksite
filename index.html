@@ -3,10 +3,38 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Google Consent Mode v2 (LGPD default denied until visitor consent) + GA4 & Google Tag Manager -->
+    <script id="baruk-ga4" async src="https://www.googletagmanager.com/gtag/js?id=G-9S5EWRGBG9"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('consent', 'default', {
+        analytics_storage: 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        wait_for_update: 500,
+      });
+      gtag('js', new Date());
+      gtag('config', 'G-9S5EWRGBG9', { anonymize_ip: true });
+      window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+    </script>
+    <script id="baruk-gtm" async src="https://www.googletagmanager.com/gtm.js?id=GTM-N32LRMBM"></script>
+    <!-- End GA4 & Google Tag Manager -->
+    <!-- Google AdSense -->
+    <meta name="google-adsense-account" content="ca-pub-2524700784614686" />
+    <script
+      async
+      src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2524700784614686"
+      crossorigin="anonymous"
+    ></script>
+    <!-- End Google AdSense -->
     <title>BARUK TIGERS | Foco no propósito. Estratégia na conquista.</title>
     <meta
       name="description"
-      content="Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, BARUK NEWS e atendimento consultivo via RD Station."
+      content="Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, Baruk News e atendimento consultivo."
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -17,9 +45,9 @@
     <meta property="og:title" content="BARUK TIGERS | Foco no propósito. Estratégia na conquista." />
     <meta
       property="og:description"
-      content="Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, BARUK NEWS e atendimento consultivo via RD Station."
+      content="Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, Baruk News e atendimento consultivo."
     />
-    <meta property="og:image" content="/assets/eco-vic/horizonte/lazer-geral.webp" />
+    <meta property="og:image" content="/assets/eco-vic/horizonte/fachada-diurna.webp" />
     <meta
       property="og:image:alt"
       content="BARUK TIGERS — Empreendimentos Eco Vic em Franco da Rocha (SP)"
@@ -28,9 +56,9 @@
     <meta name="twitter:title" content="BARUK TIGERS | Foco no propósito. Estratégia na conquista." />
     <meta
       name="twitter:description"
-      content="Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, BARUK NEWS e carreira comercial."
+      content="Portal da equipe comercial de corretores BARUK TIGERS (VIC Engenharia). Empreendimentos Eco Vic, Baruk News e carreira comercial."
     />
-    <meta name="twitter:image" content="/assets/eco-vic/horizonte/lazer-geral.webp" />
+    <meta name="twitter:image" content="/assets/eco-vic/horizonte/fachada-diurna.webp" />
     <meta name="theme-color" content="#101010" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -46,7 +74,7 @@
             "@type": "Organization",
             "name": "BARUK TIGERS",
             "slogan": "Foco no propósito. Estratégia na conquista.",
-            "description": "Equipe comercial de corretores vinculada à atuação com empreendimentos da VIC Engenharia em Franco da Rocha (SP), com atendimento consultivo integrado ao RD Station. Não é imobiliária, construtora ou incorporadora.",
+            "description": "Equipe comercial de corretores vinculada à atuação com empreendimentos da VIC Engenharia em Franco da Rocha (SP), com atendimento consultivo transparente. Não é imobiliária, construtora ou incorporadora.",
             "areaServed": {
               "@type": "City",
               "name": "Franco da Rocha",
@@ -58,7 +86,11 @@
               "telephone": "+55-11-91676-5453",
               "contactType": "sales",
               "availableLanguage": "Portuguese"
-            }
+            },
+            "sameAs": [
+              "https://www.facebook.com/profile.php?id=61597300953250&mibextid=wwXIfr&mibextid=wwXIfr",
+              "https://www.instagram.com/eq.baruck?evlk=c3FsYTN4emdqeTll&utm_source=qr"
+            ]
           },
           {
             "@type": "WebSite",
@@ -71,6 +103,15 @@
     </script>
   </head>
   <body class="bg-[#FFFFFF] text-[#101010] antialiased selection:bg-[#FF7900] selection:text-white">
+    <noscript>
+      <iframe
+        src="https://www.googletagmanager.com/ns.html?id=GTM-N32LRMBM"
+        height="0"
+        width="0"
+        style="display:none;visibility:hidden"
+        title="Google Tag Manager"
+      ></iframe>
+    </noscript>
     <div id="root"></div>
     <noscript>
       <div style="max-width:760px;margin:40px auto;padding:24px;font-family:system-ui,sans-serif;line-height:1.6;color:#101010;">
@@ -79,6 +120,9 @@
         <ul>
           <li><a href="/empreendimentos">BARUK IMÓVEIS — Catálogo de Empreendimentos</a></li>
           <li><a href="/empreendimentos/eco-vic-horizonte">Eco Vic Horizonte — Lançamento em Franco da Rocha</a></li>
+          <li><a href="/empreendimentos/gran-vic-vereda">Gran Vic Vereda — Lançamento em Campinas</a></li>
+          <li><a href="/empreendimentos/gran-vic-niagara">Gran Vic Niágara — Lançamento em Vinhedo</a></li>
+          <li><a href="/minha-casa-minha-vida">Minha Casa, Minha Vida — Regras, Faixas e Tire suas Dúvidas</a></li>
           <li><a href="/mercado">BARUK NEWS — Mercado Imobiliário</a></li>
           <li><a href="/guia-do-comprador">Guia do Comprador e Simulador</a></li>
           <li><a href="/seja-um-tiger">Seja um Tiger — Carreira Comercial</a></li>

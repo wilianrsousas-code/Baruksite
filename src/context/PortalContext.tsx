@@ -132,11 +132,24 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         if (!merged.whatsappNumber?.trim()) {
           merged.whatsappNumber = DEFAULT_SITE_SETTINGS.whatsappNumber;
         }
+        if (!merged.instagramUrl?.trim()) {
+          merged.instagramUrl = DEFAULT_SITE_SETTINGS.instagramUrl;
+        }
+        if (!merged.facebookUrl?.trim()) {
+          merged.facebookUrl = DEFAULT_SITE_SETTINGS.facebookUrl;
+        }
         setSiteSettings(merged);
         hasLiveRecords = true;
       }
       if (integrationsRes.status === 'fulfilled' && integrationsRes.value) {
-        setIntegrationSettings({ ...DEFAULT_INTEGRATION_SETTINGS, ...integrationsRes.value });
+        const mergedInt = { ...DEFAULT_INTEGRATION_SETTINGS, ...integrationsRes.value };
+        if (!mergedInt.ga4MeasurementId?.trim()) {
+          mergedInt.ga4MeasurementId = DEFAULT_INTEGRATION_SETTINGS.ga4MeasurementId;
+        }
+        if (!mergedInt.gtmContainerId?.trim()) {
+          mergedInt.gtmContainerId = DEFAULT_INTEGRATION_SETTINGS.gtmContainerId;
+        }
+        setIntegrationSettings(mergedInt);
       }
       if (bannersRes.status === 'fulfilled' && bannersRes.value.length > 0) {
         setBanners(bannersRes.value);
@@ -145,7 +158,22 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
         setBanners(DEFAULT_BANNERS);
       }
       if (devsRes.status === 'fulfilled' && devsRes.value.length > 0) {
-        setDevelopments(devsRes.value);
+        const normalizedDevs = devsRes.value.map((d) =>
+          d.slug === 'eco-vic-horizonte' &&
+          d.coverImageUrl === '/assets/eco-vic/horizonte/lazer-geral.webp'
+            ? { ...d, coverImageUrl: '/assets/eco-vic/horizonte/fachada-diurna.webp' }
+            : d
+        );
+        const existingSlugs = new Set(normalizedDevs.map((d) => d.slug));
+        const missingOfficialLaunches = DEMO_DEVELOPMENTS.filter(
+          (d) => d.commercialStatus !== '100% Vendido' && !existingSlugs.has(d.slug)
+        );
+        const mergedDevs = [...normalizedDevs, ...missingOfficialLaunches].sort((a, b) => {
+          const aSold = a.commercialStatus === '100% Vendido' ? 1 : 0;
+          const bSold = b.commercialStatus === '100% Vendido' ? 1 : 0;
+          return aSold - bSold;
+        });
+        setDevelopments(mergedDevs);
         hasLiveRecords = true;
       } else {
         setDevelopments(DEMO_DEVELOPMENTS);

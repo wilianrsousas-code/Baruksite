@@ -7,10 +7,10 @@ import { BrandLogo } from './BrandLogo';
 
 const NAV_ITEMS = [
   { label: 'Início', to: '/' },
-  { label: 'Nossa Equipe', to: '/sobre' },
+  { label: 'Equipe', to: '/sobre' },
   { label: 'Empreendimentos', to: '/empreendimentos' },
-  { label: 'Mercado Imobiliário', to: '/mercado' },
   { label: 'Minha Casa Minha Vida', to: '/minha-casa-minha-vida' },
+  { label: 'Baruk News', to: '/mercado' },
   { label: 'Seja um Tiger', to: '/seja-um-tiger' },
   { label: 'Contato', to: '/contato' },
 ];
@@ -42,10 +42,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#101010]">
+    <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#101010] overflow-x-clip">
       {/* Fixed 3-Zone Top Bar Contract */}
       <header className="sticky top-0 z-40 bg-[#101010]/95 backdrop-blur-md border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-[72px] flex items-center justify-between gap-6">
           {/* Zone 1: Brand Wordmark */}
           <Link
             to="/"
@@ -58,7 +58,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
           {/* Zone 2: Clean Single-Line Nav Links */}
           <nav
             aria-label="Navegação principal"
-            className="hidden xl:flex items-center gap-6 text-[13px] font-medium"
+            className="hidden xl:flex items-center gap-4 2xl:gap-5 text-[13px] font-medium tracking-normal"
           >
             {NAV_ITEMS.map((item) => (
               <NavLink
@@ -175,18 +175,18 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   </Link>
                 </li>
                 <li>
+                  <Link to="/minha-casa-minha-vida" className="hover:text-white transition-colors">
+                    Minha Casa Minha Vida
+                  </Link>
+                </li>
+                <li>
                   <Link to="/mercado" className="hover:text-white transition-colors">
-                    BARUK NEWS
+                    Baruk News
                   </Link>
                 </li>
                 <li>
                   <Link to="/guia-do-comprador" className="hover:text-white transition-colors">
                     Guia do Comprador
-                  </Link>
-                </li>
-                <li>
-                  <Link to="/minha-casa-minha-vida" className="hover:text-white transition-colors">
-                    Minha Casa Minha Vida
                   </Link>
                 </li>
               </ul>
@@ -217,14 +217,29 @@ export function Layout({ children }: { children: React.ReactNode }) {
                     </a>
                   </li>
                 )}
-                <li className="pt-2 flex flex-wrap gap-4 text-xs text-white/60">
+                <li className="pt-2 flex flex-wrap gap-2.5">
                   {siteSettings.instagramUrl && isSafeHttpUrl(siteSettings.instagramUrl) && (
                     <a
                       href={siteSettings.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
+                      aria-label="Instagram oficial @eq.baruck"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/15 bg-white/5 hover:border-[#FF7900] hover:bg-[#FF7900] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                     >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="w-4 h-4 shrink-0"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
                       Instagram
                     </a>
                   )}
@@ -233,8 +248,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={siteSettings.facebookUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
+                      aria-label="Perfil oficial no Facebook BARUK TIGERS"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/15 bg-white/5 hover:border-[#FF7900] hover:bg-[#FF7900] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                     >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="w-4 h-4 shrink-0"
+                      >
+                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                      </svg>
                       Facebook
                     </a>
                   )}
@@ -243,7 +267,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={siteSettings.linkedinUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="hover:text-white transition-colors"
+                      className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/15 bg-white/5 hover:border-[#FF7900] hover:bg-[#FF7900] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                     >
                       LinkedIn
                     </a>
@@ -289,7 +313,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
             </div>
           </div>
 
-          <div className="pt-8 space-y-4 text-xs text-white/60">
+          <div className="pt-8 space-y-3 text-xs text-white/60">
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pt-3 border-t border-white/10 text-white/70">
               <p className="font-display font-bold tracking-wide text-white">
                 BARUK TIGERS | Foco. Estratégia. Conquista.
@@ -299,6 +323,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
                 vinculada à VIC Engenharia.
               </p>
             </div>
+            <p className="text-white/65 leading-relaxed">
+              ImobiApto Intermediadora Imóveis LTDA - ME - CNPJ 57.323.773/0001-26 |{' '}
+              <a
+                href="tel:+5511924857378"
+                className="hover:text-[#FF7900] transition-colors whitespace-nowrap"
+              >
+                (11) 92485-7378
+              </a>
+            </p>
           </div>
         </div>
       </footer>
@@ -437,7 +470,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
               <label className="pt-3 flex items-start justify-between gap-4 cursor-pointer">
                 <div>
-                  <p className="text-sm font-semibold">Cookies de Marketing (Meta Pixel / RD Station)</p>
+                  <p className="text-sm font-semibold">Cookies de Marketing e Campanhas</p>
                   <p className="text-xs text-neutral-500">
                     Permitem mensurar campanhas publicitárias e atribuir parâmetros UTM.
                   </p>

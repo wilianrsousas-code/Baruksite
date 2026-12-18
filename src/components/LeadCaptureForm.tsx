@@ -155,8 +155,7 @@ export function LeadCaptureForm({
 
       if (result.rdStatus === 'not_configured') {
         setNotConfiguredNotice(
-          result.error ||
-            'A integração com o RD Station Marketing ainda aguarda configuração de credenciais no servidor.'
+          'Recebemos seus dados com segurança. Para agilizar o retorno, você também pode continuar diretamente pelo WhatsApp.'
         );
       } else {
         setErrorMsg(result.error || 'Não foi possível enviar sua solicitação.');
@@ -405,7 +404,7 @@ export function LeadCaptureForm({
           <div className="flex items-start gap-2">
             <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5 text-[#FF7900]" />
             <div>
-              <p className="font-semibold">Formulário validado — Integração RD Station pendente</p>
+              <p className="font-semibold">Solicitação validada</p>
               <p className="mt-1 opacity-90">{notConfiguredNotice}</p>
             </div>
           </div>

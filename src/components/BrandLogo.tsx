@@ -12,15 +12,15 @@ export function BrandLogo({ variant = 'light', className = '' }: BrandLogoProps)
 
   if (customLogo && isSafeHttpUrl(customLogo)) {
     return (
-      <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+      <span className={`inline-flex items-center gap-3 whitespace-nowrap shrink-0 ${className}`}>
         <img
           src={customLogo}
           alt={siteSettings.brandName || 'BARUK TIGERS'}
           referrerPolicy="no-referrer"
-          className="h-8 w-auto object-contain"
+          className="h-9 sm:h-10 w-auto object-contain"
         />
         <span
-          className={`font-display text-base font-extrabold tracking-tight whitespace-nowrap ${
+          className={`font-display text-lg sm:text-[21px] font-extrabold tracking-tight whitespace-nowrap ${
             variant === 'dark' ? 'text-white' : 'text-[#101010]'
           }`}
         >
@@ -31,16 +31,16 @@ export function BrandLogo({ variant = 'light', className = '' }: BrandLogoProps)
   }
 
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+    <span className={`inline-flex items-center gap-3 whitespace-nowrap shrink-0 ${className}`}>
       {/* Custom geometric BARUK TIGERS architectural tiger-stripe ascending emblem */}
       <svg
-        width="30"
-        height="30"
+        width="38"
+        height="38"
         viewBox="0 0 36 36"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         aria-hidden="true"
-        className="shrink-0"
+        className="w-9 h-9 sm:w-10 sm:h-10 shrink-0"
       >
         <rect
           width="36"
@@ -53,7 +53,7 @@ export function BrandLogo({ variant = 'light', className = '' }: BrandLogoProps)
         <path d="M23.5 11H29V16.5L23.5 11Z" fill="#FFFFFF" />
       </svg>
       <span
-        className={`font-display text-[17px] font-extrabold tracking-[-0.02em] whitespace-nowrap ${
+        className={`font-display text-[20px] sm:text-[22px] font-extrabold tracking-[-0.02em] whitespace-nowrap ${
           variant === 'dark' ? 'text-white' : 'text-[#101010]'
         }`}
       >

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router-dom';
 import { usePortal } from '../context/PortalContext';
 import { captureUtmParams, trackEvent } from '../services/tracking';
 
-const DEFAULT_OG_IMAGE = '/assets/eco-vic/horizonte/lazer-geral.webp';
+const DEFAULT_OG_IMAGE = '/assets/eco-vic/horizonte/fachada-diurna.webp';
 
 interface SeoHeadProps {
   title: string;

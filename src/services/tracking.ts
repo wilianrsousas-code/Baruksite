@@ -135,14 +135,30 @@ export function initConsentGatedTrackers(
 ) {
   if (!consent.decided) return;
 
+  // Sync visitor LGPD choice with Google Consent Mode v2 (GTM / GA4)
+  if (typeof window.gtag === 'function') {
+    window.gtag('consent', 'update', {
+      analytics_storage: consent.analytics ? 'granted' : 'denied',
+      ad_storage: consent.marketing ? 'granted' : 'denied',
+      ad_user_data: consent.marketing ? 'granted' : 'denied',
+      ad_personalization: consent.marketing ? 'granted' : 'denied',
+    });
+  }
+
   // Analytics: GA4 & GTM
   if (consent.analytics) {
     const ga4 = settings.ga4MeasurementId?.trim() || '';
-    if (/^G-[A-Z0-9]{4,20}$/i.test(ga4) && !injectedScripts.has('baruk-ga4')) {
+    if (
+      /^G-[A-Z0-9]{4,20}$/i.test(ga4) &&
+      !injectedScripts.has('baruk-ga4') &&
+      !document.getElementById('baruk-ga4')
+    ) {
       window.dataLayer = window.dataLayer || [];
-      window.gtag = function gtag(...args: unknown[]) {
-        window.dataLayer?.push(args);
-      };
+      if (typeof window.gtag !== 'function') {
+        window.gtag = function gtag(...args: unknown[]) {
+          window.dataLayer?.push(args);
+        };
+      }
       window.gtag('js', new Date());
       window.gtag('config', ga4, { anonymize_ip: true });
       injectExternalScript(
@@ -152,7 +168,11 @@ export function initConsentGatedTrackers(
     }
 
     const gtm = settings.gtmContainerId?.trim() || '';
-    if (/^GTM-[A-Z0-9]{4,20}$/i.test(gtm) && !injectedScripts.has('baruk-gtm')) {
+    if (
+      /^GTM-[A-Z0-9]{4,20}$/i.test(gtm) &&
+      !injectedScripts.has('baruk-gtm') &&
+      !document.getElementById('baruk-gtm')
+    ) {
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
       injectExternalScript(
@@ -235,8 +255,19 @@ export function trackEvent(
     }
   }
 
-  if (consent.analytics && typeof window.gtag === 'function') {
-    window.gtag('event', eventName, safePayload);
+  if (consent.analytics) {
+    if (typeof window.gtag === 'function') {
+      if (eventName === 'PageView') {
+        window.gtag('event', 'page_view', {
+          page_path: window.location.pathname,
+          page_title: safePayload.content_name || document.title,
+        });
+      } else {
+        window.gtag('event', eventName, safePayload);
+      }
+    }
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: eventName, ...safePayload });
   }
 }
 

@@ -387,7 +387,7 @@ export function FinancingSimulator({
               campaignTag="simulador_financiamento"
               initialMessage={simulationSummary}
               title="Receba uma análise real com a equipe BARUK TIGERS"
-              subtitle="Seus dados da simulação já foram preenchidos abaixo para agilizar o atendimento via RD Station."
+              subtitle="Seus dados da simulação já foram preenchidos abaixo para agilizar o atendimento com nossa equipe."
               submitLabel="Enviar simulação para atendimento"
             />
           </div>

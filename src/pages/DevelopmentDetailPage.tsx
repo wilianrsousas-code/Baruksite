@@ -145,14 +145,34 @@ export function DevelopmentDetailPage() {
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div className="lg:col-span-7">
-              <div className="aspect-[16/10] rounded-lg overflow-hidden border border-white/10 bg-[#1C1C1E]">
-                <SafeImage
-                  src={dev.coverImageUrl}
-                  alt={dev.name}
-                  fallbackLabel={dev.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
+              {(() => {
+                const isPortraitCover =
+                  dev.coverImageUrl.includes('eco-vic/horizonte/fachada') ||
+                  dev.coverImageUrl.includes('gran-vic/vereda/fachada');
+                return (
+                  <div className="relative aspect-[16/10] rounded-lg overflow-hidden border border-white/10 bg-[#1C1C1E]">
+                    {isPortraitCover && (
+                      <img
+                        src={dev.coverImageUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-45"
+                      />
+                    )}
+                    <SafeImage
+                      src={dev.coverImageUrl}
+                      alt={dev.name}
+                      fallbackLabel={dev.name}
+                      priority
+                      className={
+                        isPortraitCover
+                          ? 'relative z-10 w-full h-full object-contain'
+                          : 'w-full h-full object-cover'
+                      }
+                    />
+                  </div>
+                );
+              })()}
             </div>
 
             <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
@@ -559,11 +579,25 @@ export function DevelopmentDetailPage() {
                   to={`/empreendimentos/${item.slug}`}
                   className="bg-white border border-neutral-200 hover:border-[#FF7900] rounded-lg overflow-hidden transition-colors"
                 >
-                  <div className="aspect-[4/3] bg-[#1C1C1E]">
+                  <div className="relative aspect-[4/3] bg-[#1C1C1E] overflow-hidden">
+                    {(item.coverImageUrl.includes('eco-vic/horizonte/fachada') ||
+                      item.coverImageUrl.includes('gran-vic/vereda/fachada')) && (
+                      <img
+                        src={item.coverImageUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-50"
+                      />
+                    )}
                     <SafeImage
                       src={item.coverImageUrl}
                       alt={item.name}
-                      className="w-full h-full object-cover"
+                      className={`relative z-10 w-full h-full ${
+                        item.coverImageUrl.includes('eco-vic/horizonte/fachada') ||
+                        item.coverImageUrl.includes('gran-vic/vereda/fachada')
+                          ? 'object-contain'
+                          : 'object-cover'
+                      }`}
                     />
                   </div>
                   <div className="p-5">

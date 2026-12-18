@@ -15,10 +15,12 @@ export const BRAND_IMAGES = {
   heroTigerSplit: '/src/assets/images/hero_tiger_split_obsidian_1796770531092.webp',
   heroArchitecture: '/src/assets/images/hero_tiger_split_obsidian_1796770531092.webp',
   recruitmentTiger: '/src/assets/images/recruitment_tiger_editorial_1796766157631.webp',
-  ecoVicHorizonte: '/assets/eco-vic/horizonte/lazer-geral.webp',
+  ecoVicHorizonte: '/assets/eco-vic/horizonte/fachada-diurna.webp',
+  granVicVereda: '/assets/gran-vic/vereda/fachada-diurna.webp',
+  granVicNiagara: '/assets/gran-vic/niagara/fachada-diurna.webp',
   ecoVicPanorama: '/assets/eco-vic/panorama/lazer-geral.webp',
   ecoVicVista: '/assets/eco-vic/vista/foto-obra-1.jpg',
-  devHorizonte: '/assets/eco-vic/horizonte/lazer-geral.webp',
+  devHorizonte: '/assets/eco-vic/horizonte/fachada-diurna.webp',
   devAurora: '/assets/eco-vic/panorama/lazer-geral.webp',
   newsBlueprint: '/src/assets/images/news_mercado_imobiliario_1796766159296.webp',
   teamOffice: '/src/assets/images/recruitment_tiger_editorial_1796766157631.webp',
@@ -40,15 +42,16 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsappDefaultMessage:
     'Olá! Encontrei o portal da equipe BARUK TIGERS e gostaria de conversar com um corretor.',
   contactEmail: '',
-  instagramUrl: '',
-  facebookUrl: '',
+  instagramUrl: 'https://www.instagram.com/eq.baruck?evlk=c3FsYTN4emdqeTll&utm_source=qr',
+  facebookUrl:
+    'https://www.facebook.com/profile.php?id=61597300953250&mibextid=wwXIfr&mibextid=wwXIfr',
   linkedinUrl: '',
   creciInfo: '',
   footerText:
     'Site exclusivo da equipe comercial de corretores BARUK TIGERS vinculada à VIC Engenharia — sem vínculo de imobiliária ou credenciamentos nominais.',
   seoDefaultTitle: 'BARUK TIGERS | Foco no propósito. Estratégia na conquista.',
   seoDefaultDescription:
-    'Site da equipe comercial de corretores BARUK TIGERS vinculada à VIC Engenharia. Empreendimentos selecionados, BARUK NEWS e atendimento via RD Station.',
+    'Site da equipe comercial de corretores BARUK TIGERS vinculada à VIC Engenharia. Empreendimentos selecionados, Baruk News e atendimento consultivo.',
   privacyPolicyText: `POLÍTICA DE PRIVACIDADE E PROTEÇÃO DE DADOS (LGPD) — BARUK TIGERS
 (Minuta institucional sujeita à validação jurídica final antes da publicação em domínio próprio)
 
@@ -56,7 +59,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
 Este site pertence exclusivamente à equipe comercial de corretores BARUK TIGERS, vinculada à atuação comercial com empreendimentos da VIC Engenharia. Declaramos de forma expressa que:
 - Este portal NÃO pertence a uma imobiliária, construtora ou incorporadora;
 - Este portal NÃO substitui nem representa o site corporativo oficial da VIC Engenharia;
-- Toda captação de interessados e atendimentos realizados por meio dos formulários deste site é gerida pela equipe comercial de corretores BARUK TIGERS com apoio da plataforma RD Station Marketing.
+- Toda captação de interessados e atendimentos realizados por meio dos formulários deste site é gerida pela equipe comercial de corretores BARUK TIGERS.
 
 2. Proteção de Dados dos Profissionais e Ausência de Credenciamentos Nominais (LGPD)
 Em estrita observância aos princípios da necessidade, minimização e segurança previstos na Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 – LGPD), este portal NÃO publica nomes individuais de corretores, fotografias pessoais, contatos particulares ou credenciamentos nominais em suas páginas públicas. Todo atendimento é centralizado nos canais institucionais da equipe.
@@ -67,17 +70,17 @@ Coletamos exclusivamente os dados fornecidos de maneira voluntária por você no
 - Funil de Recrutamento (Seja um Tiger): nome completo, e-mail, WhatsApp, cidade, experiência prévia no setor, disponibilidade profissional e breve apresentação opcional.
 Não coletamos CPF, RG, dados bancários, credenciais profissionais nominais ou dados pessoais sensíveis nesta etapa inicial.
 
-4. Finalidade do Tratamento e Integração ao RD Station Marketing
+4. Finalidade do Tratamento e Organização do Atendimento
 Os dados informados são tratados exclusivamente para:
 - Retornar solicitações de informações comerciais sobre empreendimentos da VIC Engenharia e agendar atendimentos ou visitas;
 - Avaliar manifestações de interesse para integrar a equipe comercial de corretores BARUK TIGERS;
-- Encaminhar os registros ao sistema de automação comercial RD Station Marketing, mantendo separação rígida entre o funil de compradores e o funil de candidatos.
+- Organizar o encaminhamento interno com separação rígida entre o atendimento a compradores e o recrutamento de candidatos.
 
 5. Cookies e Tecnologias de Mensuração
-Cookies estritamente necessários mantêm o funcionamento seguro do site e armazenam sua escolha de consentimento. Ferramentas opcionais de análise e campanhas (Google Analytics 4, Google Tag Manager, Meta Pixel e script de monitoramento do RD Station) somente são ativadas após o seu consentimento explícito no banner de cookies.
+Cookies estritamente necessários mantêm o funcionamento seguro do site e armazenam sua escolha de consentimento. Ferramentas opcionais de análise e campanhas somente são ativadas após o seu consentimento explícito no banner de cookies.
 
 6. Compartilhamento, Retenção e Segurança
-Não vendemos nem comercializamos dados pessoais. Os dados são mantidos apenas pelo prazo necessário ao atendimento solicitado ou cumprimento de obrigação legal, com controles técnicos de acesso e transmissão segura ao RD Station Marketing.
+Não vendemos nem comercializamos dados pessoais. Os dados são mantidos apenas pelo prazo necessário ao atendimento solicitado ou cumprimento de obrigação legal, com controles técnicos de acesso e transmissão segura.
 
 7. Direitos do Titular (Art. 18 da LGPD)
 Você pode solicitar confirmação de tratamento, acesso, correção, anonimização, portabilidade, revogação de consentimento ou eliminação dos seus dados pessoais a qualquer momento pela página de Contato ou pelo e-mail institucional cadastrado pela gestão.`,
@@ -88,8 +91,8 @@ Este site pertence exclusivamente à equipe comercial de corretores BARUK TIGERS
 
 2. Categorias de cookies
 - Cookies Essenciais (sempre ativos): indispensáveis para segurança, navegação e registro da sua escolha de consentimento LGPD.
-- Cookies Analíticos (opcionais): ativados somente com consentimento para análise agregada de audiência via Google Analytics 4 e Google Tag Manager.
-- Cookies de Marketing e Campanhas (opcionais): ativados somente com consentimento para mensuração de campanhas (Meta Pixel e RD Station Marketing) e preservação de parâmetros UTM de origem.
+- Cookies Analíticos (opcionais): ativados somente com consentimento para análise agregada de audiência.
+- Cookies de Marketing e Campanhas (opcionais): ativados somente com consentimento para mensuração de campanhas e preservação de parâmetros de origem.
 
 3. Controle e revogação do consentimento
 Você pode aceitar todos, recusar os cookies não essenciais ou alterar suas preferências a qualquer momento pelo botão "Preferências de Cookies" disponível no rodapé deste portal.`,
@@ -106,8 +109,8 @@ export const DEFAULT_INTEGRATION_SETTINGS: IntegrationSettings = {
   rdEventRecruitment: 'baruk_recrutamento',
   rdEventContact: 'baruk_contato_comercial',
   metaPixelId: '',
-  ga4MeasurementId: '',
-  gtmContainerId: '',
+  ga4MeasurementId: 'G-9S5EWRGBG9',
+  gtmContainerId: 'GTM-N32LRMBM',
 };
 
 export const DEFAULT_CATEGORIES: EditorialCategory[] = [
@@ -203,6 +206,121 @@ export const DEMO_DEVELOPMENTS: Development[] = [
     authorId: 'system',
   },
   {
+    id: 'gran-vic-vereda',
+    name: 'Gran Vic Vereda',
+    slug: 'gran-vic-vereda',
+    builder: 'VIC Engenharia',
+    city: 'Campinas',
+    neighborhood: 'Jardim Carlos Lourenço (Região do Swift)',
+    typology: '2 dormitórios (opções com varanda, térreo garden ou PCD)',
+    areaRange: '38,27 m² a 43,79 m² (consulte plantas)',
+    commercialStatus: 'Lançamento',
+    priceDisplay: 'Condições especiais de lançamento — consulte tabela e financiamento.',
+    summary:
+      'Lançamento da linha Gran Vic em Campinas (SP), na região do Swift (Jardim Carlos Lourenço): apartamentos de 2 dormitórios com opção de varanda ou garden, apenas 4 unidades por andar, 2 elevadores por torre e lazer completo entregue decorado e mobiliado.',
+    description:
+      'O Gran Vic Vereda é o lançamento da VIC Engenharia na região do Swift (Jardim Carlos Lourenço), em Campinas (SP) — reunindo conforto, privacidade e mobilidade urbana a apenas 7 minutos da UNIP Campinas e da Rodovia Dom Pedro I, 13 minutos do Shopping Iguatemi e 15 minutos do Centro.\n\nProjetado com apenas 4 apartamentos por andar e 2 elevadores por torre, o condomínio fechado oferece plantas inteligentes de 2 dormitórios com opção de varanda ou garden privativo, além de unidades PCD, preparação para ar-condicionado no quarto do casal, tomada USB na sala, gás canalizado e acesso por biometria na portaria e nas torres.\n\nAs áreas de lazer são entregues equipadas e decoradas — incluindo piscina, academia, espaço fitness, espaço gourmet, miniquadra, área de jogos externa, playground, pet place, bicicletário, car wash e preparação para mercadinho. Fale com a equipe BARUK TIGERS para conhecer o apartamento decorado na Av. da Abolição, 2056 (Ponte Preta) e consultar condições vigentes.',
+    coverImageUrl: BRAND_IMAGES.granVicVereda,
+    videoUrl: '',
+    constructionProgressUrl:
+      'https://vicengenharia.com.br/empreendimentos/gran-vic-vereda/',
+    mapEmbedUrl: '',
+    locationNotes:
+      'R. Serra das Mangabeiras, 162 — Jardim Carlos Lourenço (Região do Swift), Campinas (SP). A 7 min da UNIP Campinas e Rodovia Dom Pedro I, 13 min do Shopping Iguatemi e 15 min do Centro. Decorado na Av. da Abolição, 2056 — Ponte Preta.',
+    highlights: [
+      'Apenas 4 apartamentos por andar com 2 elevadores por torre',
+      'Região do Swift (Campinas/SP): a 7 min da UNIP e Rod. Dom Pedro I e 13 min do Shopping Iguatemi',
+      'Lazer completo entregue decorado e mobiliado com piscina, academia, miniquadra e car wash',
+      'Biometria na portaria e nas torres, vagas demarcadas e gás canalizado',
+    ],
+    infrastructure: [
+      'Condomínio fechado com portaria monitorada e biometria na portaria e entrada das torres',
+      '2 elevadores por torre, iluminação em LED nas áreas comuns e sensores de presença nos halls',
+      'Gás canalizado, previsão para medição individualizada de água e vagas demarcadas',
+      'Bancada em granito com cuba inox, tanque inox, tomada USB na sala e previsão de ar-condicionado no quarto do casal',
+    ],
+    leisureAreas: [
+      'Piscina',
+      'Academia e espaço fitness',
+      'Espaço gourmet',
+      'Miniquadra e área de jogos externa',
+      'Playground e pet place',
+      'Bicicletário, car wash e preparação para mercadinho',
+    ],
+    floorPlans: [
+      'Apartamento Tipo 2 dormitórios com varanda (Torres 1 a 3 — Finais 1 a 4)',
+      'Apartamento Térreo / Garden 2 dormitórios (Torres 1 a 3 — Finais 1 a 4)',
+      'Apartamento PCD 2 dormitórios (Torres 1 a 3 — Finais 2 e 3)',
+    ],
+    commercialConditions:
+      'Condições especiais de lançamento com enquadramento conforme perfil de renda, uso de FGTS e financiamento habitacional. Valores, disponibilidade de unidades e condições comerciais estão sujeitos a alteração sem aviso prévio e à análise de crédito pela instituição financeira.',
+    featured: true,
+    status: 'published',
+    isDemo: false,
+    seoTitle: 'Gran Vic Vereda | Campinas (Região do Swift) — Equipe BARUK TIGERS',
+    seoDescription:
+      'Conheça o Gran Vic Vereda da VIC Engenharia em Campinas (SP). 2 dormitórios com varanda ou garden, 4 por andar, 2 elevadores por torre e lazer completo mobiliado.',
+    authorId: 'system',
+  },
+  {
+    id: 'gran-vic-niagara',
+    name: 'Gran Vic Niágara',
+    slug: 'gran-vic-niagara',
+    builder: 'VIC Engenharia',
+    city: 'Vinhedo',
+    neighborhood: 'Loteamento Banespa (Vista Lago do Marambaia)',
+    typology: '2 dormitórios com suíte (opções com varanda, garden ou PCD)',
+    areaRange: '55,12 m² a 68,97 m² (consulte plantas)',
+    commercialStatus: 'Lançamento',
+    priceDisplay: 'Lançamento em Vinhedo — consulte condições comerciais e simulação.',
+    summary:
+      'Lançamento exclusivo da VIC Engenharia em Vinhedo (SP), cercado por área verde e com vista para o Lago do Marambaia: apartamentos de 2 dormitórios com suíte, opções de varanda ou garden, torres com elevador, apenas 4 unidades por andar e piscina de borda infinita.',
+    description:
+      'O Gran Vic Niágara marca a chegada da VIC Engenharia a Vinhedo (SP), unindo sofisticação, exclusividade e contato permanente com a natureza — em um condomínio fechado cercado por área verde e com vista privilegiada para o Lago do Marambaia.\n\nSão apartamentos amplos de 2 dormitórios com suíte, com opções de varanda ou garden privativo e plantas PCD, distribuídos em torres com elevador e apenas 4 apartamentos por andar — garantindo silêncio, conforto e privacidade. Os apartamentos contam com preparação para ar-condicionado nos quartos, bancada em granito com cuba inox, tomada USB na sala, venezianas nos quartos e vagas demarcadas.\n\nO lazer é entregue decorado e mobiliado, com destaque para a piscina com vista panorâmica, academia equipada, salão de festas, espaço gourmet, brinquedoteca e preparação para mercadinho. Converse com a equipe BARUK TIGERS para visitar o decorado na Estrada da Boiada, 520 (Marambaia) e receber a tabela atualizada.',
+    coverImageUrl: BRAND_IMAGES.granVicNiagara,
+    videoUrl: '',
+    constructionProgressUrl:
+      'https://vicengenharia.com.br/empreendimentos/gran-vic-niagara/',
+    mapEmbedUrl: '',
+    locationNotes:
+      'Estrada Municipal, 241 — Loteamento Banespa, Vinhedo (SP), cercado por área verde e com vista para o Lago do Marambaia. Estande de vendas e decorado: Estrada da Boiada, 520 — Marambaia, Vinhedo (SP).',
+    highlights: [
+      'Apartamentos de 2 dormitórios com suíte (opções com varanda ou garden) em Vinhedo/SP',
+      'Condomínio fechado cercado por área verde com vista privilegiada para o Lago do Marambaia',
+      'Torres com elevador, apenas 4 apartamentos por andar e vagas demarcadas',
+      'Lazer entregue decorado e mobiliado com piscina panorâmica, academia e salão de festas',
+    ],
+    infrastructure: [
+      'Condomínio fechado com portaria monitorada e acesso por biometria na portaria das torres',
+      'Torres com elevador, apenas 4 unidades por andar e vagas de garagem demarcadas',
+      'Iluminação em LED nas áreas comuns e luminárias com sensor de presença no hall das torres',
+      'Preparação para ar-condicionado nos quartos, bancada em granito com cuba inox, tanque inox e tomada USB na sala',
+    ],
+    leisureAreas: [
+      'Piscina com borda infinita e vista panorâmica',
+      'Academia equipada e climatizada',
+      'Salão de festas decorado',
+      'Espaço gourmet',
+      'Brinquedoteca equipada',
+      'Preparação para mercadinho (minimarket)',
+    ],
+    floorPlans: [
+      'Implantação Geral do Condomínio (Torres 1 a 8)',
+      'Apartamento Tipo 2 dormitórios com suíte e varanda (Torres 1 a 8)',
+      'Apartamento Térreo / Garden 2 dormitórios com suíte (Torres 1 a 8)',
+      'Apartamento PCD 2 dormitórios com suíte (Torre 2)',
+    ],
+    commercialConditions:
+      'Condições de lançamento com opções de financiamento habitacional e uso de FGTS conforme regras vigentes. Valores, tabela de vendas e disponibilidade de unidades estão sujeitos a alteração sem aviso prévio e à análise de crédito pela instituição financeira.',
+    featured: true,
+    status: 'published',
+    isDemo: false,
+    seoTitle: 'Gran Vic Niágara | Vinhedo (Lago do Marambaia) — Equipe BARUK TIGERS',
+    seoDescription:
+      'Conheça o Gran Vic Niágara da VIC Engenharia em Vinhedo (SP). 2 dormitórios com suíte, varanda ou garden, 4 por andar, elevador e vista para o Lago do Marambaia.',
+    authorId: 'system',
+  },
+  {
     id: 'eco-vic-panorama',
     name: 'Eco Vic Panorama',
     slug: 'eco-vic-panorama',
@@ -244,7 +362,7 @@ export const DEMO_DEVELOPMENTS: Development[] = [
     ],
     commercialConditions:
       'Empreendimento com todas as unidades comercializadas (100% vendido). Fale com a equipe BARUK TIGERS para conhecer o Eco Vic Horizonte e os próximos lançamentos da VIC Engenharia na região.',
-    featured: true,
+    featured: false,
     status: 'published',
     isDemo: false,
     seoTitle: 'Eco Vic Panorama (100% Vendido) | Portfólio BARUK TIGERS',
@@ -292,7 +410,7 @@ export const DEMO_DEVELOPMENTS: Development[] = [
     ],
     commercialConditions:
       'Empreendimento com 100% das unidades comercializadas. Converse com nossa equipe para receber informações atualizadas sobre o Eco Vic Horizonte.',
-    featured: true,
+    featured: false,
     status: 'published',
     isDemo: false,
     seoTitle: 'Eco Vic Vista (100% Vendido) | Portfólio BARUK TIGERS',
@@ -799,6 +917,350 @@ export const DEFAULT_DEVELOPMENT_GALLERIES: Record<string, DevelopmentImage[]> =
       authorId: 'system',
     },
   ],
+  'gran-vic-vereda': [
+    {
+      id: 'gvv-1',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/fachada-diurna.webp',
+      alt: 'Gran Vic Vereda — Perspectiva da fachada diurna',
+      caption: 'Perspectiva artística — Fachada diurna',
+      kind: 'gallery',
+      order: 1,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-2',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/fachada-noturna.webp',
+      alt: 'Gran Vic Vereda — Perspectiva da fachada noturna',
+      caption: 'Perspectiva artística — Fachada noturna',
+      kind: 'gallery',
+      order: 2,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-3',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/lazer-geral.webp',
+      alt: 'Gran Vic Vereda — Vista geral das áreas de lazer',
+      caption: 'Perspectiva — Vista geral do lazer',
+      kind: 'gallery',
+      order: 3,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-4',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/piscina.webp',
+      alt: 'Gran Vic Vereda — Piscina',
+      caption: 'Perspectiva — Piscina com solário',
+      kind: 'gallery',
+      order: 4,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-5',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/espaco-gourmet.webp',
+      alt: 'Gran Vic Vereda — Espaço Gourmet',
+      caption: 'Perspectiva — Espaço Gourmet entregue decorado',
+      kind: 'gallery',
+      order: 5,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-6',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/academia.webp',
+      alt: 'Gran Vic Vereda — Academia',
+      caption: 'Perspectiva — Academia equipada',
+      kind: 'gallery',
+      order: 6,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-7',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/espaco-fitness.webp',
+      alt: 'Gran Vic Vereda — Espaço Fitness ao ar livre',
+      caption: 'Perspectiva — Espaço Fitness externo',
+      kind: 'gallery',
+      order: 7,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-8',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/mini-quadra.webp',
+      alt: 'Gran Vic Vereda — Miniquadra esportiva',
+      caption: 'Perspectiva — Miniquadra',
+      kind: 'gallery',
+      order: 8,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-9',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/jogos-externo.webp',
+      alt: 'Gran Vic Vereda — Área de jogos externa',
+      caption: 'Perspectiva — Área de jogos externa',
+      kind: 'gallery',
+      order: 9,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-10',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/playground.webp',
+      alt: 'Gran Vic Vereda — Playground',
+      caption: 'Perspectiva — Playground',
+      kind: 'gallery',
+      order: 10,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-11',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/pet-place.webp',
+      alt: 'Gran Vic Vereda — Pet Place',
+      caption: 'Perspectiva — Pet Place',
+      kind: 'gallery',
+      order: 11,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-12',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/mercadinho.webp',
+      alt: 'Gran Vic Vereda — Preparação para Mercadinho',
+      caption: 'Perspectiva — Preparação para Minimarket',
+      kind: 'gallery',
+      order: 12,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-13',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/bicicletario.webp',
+      alt: 'Gran Vic Vereda — Bicicletário',
+      caption: 'Perspectiva — Bicicletário',
+      kind: 'gallery',
+      order: 13,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-14',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/car-wash.webp',
+      alt: 'Gran Vic Vereda — Car Wash',
+      caption: 'Perspectiva — Espaço Car Wash',
+      kind: 'gallery',
+      order: 14,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-p1',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/planta-tipo.webp',
+      alt: 'Gran Vic Vereda — Planta Tipo 2 dormitórios com varanda',
+      caption: 'Planta Oficial — Apartamento Tipo Final 01 (Torres 1 a 3)',
+      kind: 'floorplan',
+      order: 15,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-p2',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/planta-terreo.webp',
+      alt: 'Gran Vic Vereda — Planta Térreo / Garden 2 dormitórios',
+      caption: 'Planta Oficial — Apartamento Térreo / Garden Final 01 (Torres 1 a 3)',
+      kind: 'floorplan',
+      order: 16,
+      authorId: 'system',
+    },
+    {
+      id: 'gvv-p3',
+      developmentId: 'gran-vic-vereda',
+      url: '/assets/gran-vic/vereda/planta-pcd.webp',
+      alt: 'Gran Vic Vereda — Planta PCD 2 dormitórios',
+      caption: 'Planta Oficial — Apartamento PCD Final 02 (Torres 1 a 3)',
+      kind: 'floorplan',
+      order: 17,
+      authorId: 'system',
+    },
+  ],
+  'gran-vic-niagara': [
+    {
+      id: 'gvn-1',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/fachada-diurna.webp',
+      alt: 'Gran Vic Niágara — Perspectiva da fachada diurna',
+      caption: 'Perspectiva artística — Fachada diurna',
+      kind: 'gallery',
+      order: 1,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-2',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/fachada-noturna.webp',
+      alt: 'Gran Vic Niágara — Perspectiva da fachada noturna',
+      caption: 'Perspectiva artística — Fachada noturna',
+      kind: 'gallery',
+      order: 2,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-3',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/lazer-01.webp',
+      alt: 'Gran Vic Niágara — Piscina com borda infinita e vista panorâmica',
+      caption: 'Perspectiva — Piscina com borda infinita e vista panorâmica',
+      kind: 'gallery',
+      order: 3,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-4',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/decorado-1.webp',
+      alt: 'Gran Vic Niágara — Foto real da sala e cozinha do apartamento decorado',
+      caption: 'Foto real — Apartamento decorado (Sala integrada e bancada gourmet)',
+      kind: 'gallery',
+      order: 4,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-5',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/decorado-2.webp',
+      alt: 'Gran Vic Niágara — Foto real da cozinha e varanda do decorado',
+      caption: 'Foto real — Cozinha planejada e acesso à varanda do decorado',
+      kind: 'gallery',
+      order: 5,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-6',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/decorado-3.webp',
+      alt: 'Gran Vic Niágara — Foto real da sala de jantar do decorado',
+      caption: 'Foto real — Sala de jantar do apartamento decorado',
+      kind: 'gallery',
+      order: 6,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-7',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/decorado-4.webp',
+      alt: 'Gran Vic Niágara — Foto real do living com varanda do decorado',
+      caption: 'Foto real — Living integrado à varanda',
+      kind: 'gallery',
+      order: 7,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-8',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/lazer-03.webp',
+      alt: 'Gran Vic Niágara — Salão de Festas decorado',
+      caption: 'Perspectiva — Salão de Festas entregue decorado e mobiliado',
+      kind: 'gallery',
+      order: 8,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-9',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/lazer-05.webp',
+      alt: 'Gran Vic Niágara — Academia equipada',
+      caption: 'Perspectiva — Academia entregue equipada',
+      kind: 'gallery',
+      order: 9,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-10',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/lazer-04.webp',
+      alt: 'Gran Vic Niágara — Brinquedoteca decorada',
+      caption: 'Perspectiva — Brinquedoteca entregue equipada e decorada',
+      kind: 'gallery',
+      order: 10,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-11',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/mercadinho.webp',
+      alt: 'Gran Vic Niágara — Preparação para Mercadinho',
+      caption: 'Perspectiva — Preparação para Minimarket',
+      kind: 'gallery',
+      order: 11,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-12',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/portaria.webp',
+      alt: 'Gran Vic Niágara — Portaria com controle de acesso',
+      caption: 'Perspectiva — Portaria monitorada',
+      kind: 'gallery',
+      order: 12,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-13',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/acesso-torre.webp',
+      alt: 'Gran Vic Niágara — Acesso às torres com biometria',
+      caption: 'Perspectiva — Acesso das torres com biometria',
+      kind: 'gallery',
+      order: 13,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-p0',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/implantacao.webp',
+      alt: 'Gran Vic Niágara — Implantação Geral do Condomínio',
+      caption: 'Implantação Geral — Gran Vic Niágara (Torres 1 a 8)',
+      kind: 'floorplan',
+      order: 14,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-p1',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/planta-tipo.webp',
+      alt: 'Gran Vic Niágara — Planta Tipo 2 dormitórios com suíte e varanda',
+      caption: 'Planta Oficial — Apartamento Tipo com Suíte (Torres 1 a 8)',
+      kind: 'floorplan',
+      order: 15,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-p2',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/planta-terreo.webp',
+      alt: 'Gran Vic Niágara — Planta Térreo / Garden 2 dormitórios com suíte',
+      caption: 'Planta Oficial — Apartamento Térreo / Garden com Suíte (Torres 1 a 6)',
+      kind: 'floorplan',
+      order: 16,
+      authorId: 'system',
+    },
+    {
+      id: 'gvn-p3',
+      developmentId: 'gran-vic-niagara',
+      url: '/assets/gran-vic/niagara/planta-pcd.webp',
+      alt: 'Gran Vic Niágara — Planta PCD 2 dormitórios com suíte',
+      caption: 'Planta Oficial — Apartamento PCD com Suíte (Torre 2)',
+      kind: 'floorplan',
+      order: 17,
+      authorId: 'system',
+    },
+  ],
 };
 
 export const DEMO_ARTICLES: Article[] = [
@@ -897,7 +1359,7 @@ Nota editorial: conteúdo demonstrativo substituível pelo BARUK ADMIN.`,
 Resultados consistentes não dependem de improviso. A organização de rotina, o acompanhamento respeitoso de cada cliente e o domínio técnico sobre os empreendimentos e etapas de financiamento diferenciam profissionais duradouros.
 
 ## Trabalho em equipe
-Atuar em uma equipe comercial de corretores estruturada, com rotina organizada, cultura de aprendizado e ferramentas de marketing digital integradas ao RD Station, acelera a curva de maturidade profissional tanto de profissionais experientes quanto de quem está iniciando sua trajetória no setor.
+Atuar em uma equipe comercial de corretores estruturada, com rotina organizada, cultura de aprendizado e estrutura digital de atendimento, acelera a curva de maturidade profissional tanto de profissionais experientes quanto de quem está iniciando sua trajetória no setor.
 
 Quer conhecer as oportunidades comerciais na equipe BARUK TIGERS? Acesse a página Seja um Tiger.`,
     sources: ['Editorial institucional BARUK TIGERS (modelo demonstrativo).'],
@@ -1037,7 +1499,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
       'Agendamento facilitado de visita com nossa equipe',
     ],
     description:
-      'Landing page demonstrativa pronta para receber tráfego pago do Instagram e Facebook (Meta Ads) com captura de UTMs e identificação de campanha separada no RD Station Marketing.\n\nCondições comerciais e aprovação de financiamento sujeitas à análise de crédito e tabela vigente.',
+      'Landing page demonstrativa preparada para receber interessados com atendimento organizado e transparente.\n\nCondições comerciais e aprovação de financiamento sujeitas à análise de crédito e tabela vigente.',
     funnelType: 'real_estate',
     rdConversionIdentifier: 'baruk_interesse_imobiliario',
     whatsappMessage:
@@ -1067,7 +1529,7 @@ export const DEMO_CAMPAIGNS: Campaign[] = [
     videoUrl: '',
     benefits: [
       'Cultura colaborativa focada em processo, foco e resultado',
-      'Estrutura digital integrada ao RD Station e apoio comercial para evolução na carreira',
+      'Estrutura digital organizada e apoio comercial para evolução na carreira',
       'Oportunidade para corretores experientes ou interessados em iniciar carreira comercial',
     ],
     description:

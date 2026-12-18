@@ -120,7 +120,7 @@ export function PrivacyPage() {
           <p>
             Este site pertence exclusivamente à equipe comercial de corretores{' '}
             <strong>BARUK TIGERS</strong> vinculada à atuação com empreendimentos da{' '}
-            <strong>VIC Engenharia</strong>, com atendimento integrado ao RD Station Marketing. Não
+            <strong>VIC Engenharia</strong>, com atendimento consultivo estruturado. Não
             possui vínculo de imobiliária, construtora ou incorporadora, e — por diretriz de
             privacidade da LGPD — não exibe nomes individuais nem credenciamentos nominais de
             corretores.

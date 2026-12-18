@@ -3,7 +3,7 @@ import { Mail, MessageCircle, ShieldCheck, Users } from 'lucide-react';
 import { LeadCaptureForm } from '../components/LeadCaptureForm';
 import { SeoHead } from '../components/SeoHead';
 import { usePortal } from '../context/PortalContext';
-import { buildWhatsAppHref, trackEvent } from '../services/tracking';
+import { buildWhatsAppHref, isSafeHttpUrl, trackEvent } from '../services/tracking';
 
 export function ContactPage() {
   const { siteSettings, integrationSettings, cookieConsent } = usePortal();
@@ -75,6 +75,63 @@ export function ContactPage() {
                 </p>
               )}
             </div>
+
+            {(isSafeHttpUrl(siteSettings.instagramUrl) || isSafeHttpUrl(siteSettings.facebookUrl)) && (
+              <div className="p-6 bg-[#F5F5F5] border border-neutral-200 rounded-lg space-y-3">
+                <h2 className="font-display text-base font-bold text-[#101010]">
+                  Redes Sociais Oficiais
+                </h2>
+                <p className="text-xs text-neutral-600 leading-relaxed">
+                  Acompanhe novidades, lançamentos e bastidores da equipe BARUK TIGERS.
+                </p>
+                <div className="flex flex-wrap gap-2.5 pt-1">
+                  {siteSettings.instagramUrl && isSafeHttpUrl(siteSettings.instagramUrl) && (
+                    <a
+                      href={siteSettings.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Seguir Instagram oficial @eq.baruck"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-bold bg-[#101010] hover:bg-[#FF7900] text-white rounded-md transition-colors whitespace-nowrap"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                        className="w-4 h-4 shrink-0"
+                      >
+                        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                      </svg>
+                      Instagram (@eq.baruck)
+                    </a>
+                  )}
+                  {siteSettings.facebookUrl && isSafeHttpUrl(siteSettings.facebookUrl) && (
+                    <a
+                      href={siteSettings.facebookUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Acessar perfil oficial no Facebook BARUK TIGERS"
+                      className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-bold bg-[#101010] hover:bg-[#FF7900] text-white rounded-md transition-colors whitespace-nowrap"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="currentColor"
+                        aria-hidden="true"
+                        className="w-4 h-4 shrink-0"
+                      >
+                        <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
+                      </svg>
+                      Facebook
+                    </a>
+                  )}
+                </div>
+              </div>
+            )}
 
             {siteSettings.contactEmail && (
               <div className="p-6 bg-[#F5F5F5] border border-neutral-200 rounded-lg space-y-2">

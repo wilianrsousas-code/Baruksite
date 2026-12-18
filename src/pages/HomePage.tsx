@@ -63,7 +63,12 @@ export function HomePage() {
   const { siteSettings, banners, developments, articles } = usePortal();
 
   const activeBanner = banners[0];
-  const featuredDevelopments = developments.filter((d) => d.featured).slice(0, 3);
+  const activeLaunches = developments.filter((d) => d.commercialStatus !== '100% Vendido');
+  const featuredDevelopments = [
+    ...activeLaunches.filter((d) => d.featured),
+    ...activeLaunches.filter((d) => !d.featured),
+    ...developments.filter((d) => d.commercialStatus === '100% Vendido' && d.featured),
+  ].slice(0, 3);
   const displayDevelopments =
     featuredDevelopments.length > 0 ? featuredDevelopments : developments.slice(0, 3);
   const recentArticles = articles.slice(0, 3);
@@ -74,7 +79,7 @@ export function HomePage() {
         title={siteSettings.seoDefaultTitle || 'BARUK TIGERS | Foco no propósito. Estratégia na conquista.'}
         description={
           siteSettings.seoDefaultDescription ||
-          'Site da equipe comercial de corretores BARUK TIGERS vinculada à VIC Engenharia. Conheça o Eco Vic Horizonte, BARUK NEWS e atendimento via RD Station.'
+          'Site da equipe comercial de corretores BARUK TIGERS vinculada à VIC Engenharia. Conheça o Eco Vic Horizonte, Baruk News e atendimento consultivo.'
         }
         ogImage={activeBanner?.imageUrl || BRAND_IMAGES.heroTigerSplit}
       />
@@ -238,6 +243,9 @@ export function HomePage() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {displayDevelopments.map((dev) => {
               const isSoldOut = dev.commercialStatus === '100% Vendido';
+              const isPortraitCover =
+                dev.coverImageUrl.includes('eco-vic/horizonte/fachada') ||
+                dev.coverImageUrl.includes('gran-vic/vereda/fachada');
               return (
                 <article
                   key={dev.id}
@@ -245,15 +253,23 @@ export function HomePage() {
                 >
                   <Link
                     to={`/empreendimentos/${dev.slug}`}
-                    className="block aspect-[4/3] overflow-hidden bg-[#1C1C1E]"
+                    className="relative block aspect-[4/3] overflow-hidden bg-[#1C1C1E]"
                   >
+                    {isPortraitCover && (
+                      <img
+                        src={dev.coverImageUrl}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-50"
+                      />
+                    )}
                     <SafeImage
                       src={dev.coverImageUrl}
                       alt={dev.name}
                       fallbackLabel={dev.name}
-                      className={`w-full h-full object-cover hover:scale-[1.02] transition-transform duration-300 ${
-                        isSoldOut ? 'opacity-80 grayscale-[25%]' : ''
-                      }`}
+                      className={`relative z-10 w-full h-full hover:scale-[1.02] transition-transform duration-300 ${
+                        isPortraitCover ? 'object-contain' : 'object-cover'
+                      } ${isSoldOut ? 'opacity-80 grayscale-[25%]' : ''}`}
                     />
                   </Link>
 
