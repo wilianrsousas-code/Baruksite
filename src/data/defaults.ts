@@ -132,7 +132,7 @@ export const DEFAULT_BANNERS: Banner[] = [
     id: 'demo-banner-1',
     title: 'GRANDES CONQUISTAS COMEÇAM COM UMA DECISÃO.',
     subtitle:
-      'Equipe comercial de corretores comissionados dedicada aos empreendimentos da VIC Engenharia — atendimento consultivo para compradores e oportunidade de carreira para quem quer ser Tiger.',
+      'Equipe comercial de corretores dedicada aos empreendimentos da VIC Engenharia — atendimento consultivo para compradores e oportunidade de carreira para quem quer ser Tiger.',
     imageUrl: BRAND_IMAGES.heroTigerSplit,
     primaryCtaLabel: 'QUERO COMPRAR MEU IMÓVEL',
     primaryCtaHref: '/empreendimentos',
