@@ -326,10 +326,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
             <p className="text-white/65 leading-relaxed">
               ImobiApto Intermediadora Imóveis LTDA - ME - CNPJ 57.323.773/0001-26 |{' '}
               <a
-                href="tel:+5511924857378"
+                href="tel:+5511916765453"
                 className="hover:text-[#FF7900] transition-colors whitespace-nowrap"
               >
-                (11) 92485-7378
+                (11) 91676-5453
               </a>
             </p>
           </div>
