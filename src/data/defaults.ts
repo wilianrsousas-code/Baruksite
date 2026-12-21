@@ -42,9 +42,9 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   whatsappDefaultMessage:
     'Olá! Encontrei o portal da equipe BARUK TIGERS e gostaria de conversar com um corretor.',
   contactEmail: '',
-  instagramUrl: 'https://www.instagram.com/eq.baruck?evlk=c3FsYTN4emdqeTll&utm_source=qr',
+  instagramUrl: 'https://www.instagram.com/equipebaruk',
   facebookUrl:
-    'https://www.facebook.com/profile.php?id=61597300953250&mibextid=wwXIfr&mibextid=wwXIfr',
+    'https://www.facebook.com/profile.php?id=61597747806278',
   linkedinUrl: '',
   creciInfo: '',
   footerText:
