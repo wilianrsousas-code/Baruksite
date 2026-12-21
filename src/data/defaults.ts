@@ -44,7 +44,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
   contactEmail: '',
   instagramUrl: 'https://www.instagram.com/equipebaruk',
   facebookUrl:
-    'https://www.facebook.com/profile.php?id=61597747806278',
+    'https://www.facebook.com/equipebaruktigers',
   linkedinUrl: '',
   creciInfo: '',
   footerText:
