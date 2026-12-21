@@ -1,6 +1,8 @@
 import 'dotenv/config';
 import crypto from 'crypto';
 import express, { type Request, type Response } from 'express';
+import { cert, initializeApp, type ServiceAccount } from 'firebase-admin/app';
+import { FieldValue, getFirestore, type Firestore } from 'firebase-admin/firestore';
 import fs from 'fs';
 import http from 'http';
 import path from 'path';
@@ -146,6 +148,129 @@ function saveSolInbox(items: SolInboxItem[]): void {
 }
 
 let solInbox: SolInboxItem[] = loadSolInbox();
+
+// =========================================================
+// PUBLICAÇÃO AUTOMÁTICA BARUK NEWS (autorização do Will, 21/12/2026)
+// Artigo enviado pela Sol com chave válida é gravado direto como
+// publicado na coleção `articles` do Firestore, sem clique humano.
+// A credencial é a conta de serviço do Firebase na variável
+// FIREBASE_SERVICE_ACCOUNT_B64 (ou _JSON) do Render — nunca no código.
+// Se o Firestore não estiver configurado ou falhar, o artigo cai na
+// Fila da Sol como antes (pending_review), sem se perder.
+// =========================================================
+let firestoreDb: Firestore | null = null;
+
+function initFirestoreAdmin(): void {
+  try {
+    const b64 = process.env.FIREBASE_SERVICE_ACCOUNT_B64?.trim();
+    const raw = process.env.FIREBASE_SERVICE_ACCOUNT_JSON?.trim();
+    if (!b64 && !raw) {
+      console.log('[sol-publish] Firestore not configured; Sol articles will wait in the inbox queue');
+      return;
+    }
+    const jsonText = b64 ? Buffer.from(b64, 'base64').toString('utf-8') : raw!;
+    const parsed = JSON.parse(jsonText) as Record<string, unknown>;
+    if (
+      typeof parsed.project_id !== 'string' ||
+      typeof parsed.private_key !== 'string' ||
+      typeof parsed.client_email !== 'string'
+    ) {
+      console.log('[sol-publish] Service account key incomplete; Sol articles will wait in the inbox queue');
+      return;
+    }
+    const app = initializeApp({
+      credential: cert(parsed as unknown as ServiceAccount),
+    });
+    firestoreDb = getFirestore(app, firestoreDatabaseId || '(default)');
+    console.log('[sol-publish] Firestore auto-publish enabled (database: ' + (firestoreDatabaseId || '(default)') + ')');
+  } catch {
+    firestoreDb = null;
+    console.log('[sol-publish] Firestore init failed; Sol articles will wait in the inbox queue');
+  }
+}
+
+initFirestoreAdmin();
+
+interface SolPublishResult {
+  articleId: string;
+  alreadyPublished: boolean;
+}
+
+// Grava o artigo como publicado. Idempotente por slug: reenviar a
+// mesma matéria não duplica — atualiza o documento existente.
+async function publishSolArticle(item: SolInboxItem, featured: boolean): Promise<SolPublishResult | null> {
+  if (!firestoreDb) return null;
+  try {
+    const wordCount = item.content.trim().split(/\s+/).filter(Boolean).length;
+    const fields: Record<string, unknown> = {
+      title: item.title,
+      subtitle: item.subtitle,
+      slug: item.slug,
+      authorName: item.authorName,
+      categorySlug: item.categorySlug,
+      categoryName: item.categoryName,
+      coverImageUrl: item.coverImageUrl,
+      coverImageCredit: item.coverImageCredit,
+      summary: item.summary,
+      content: item.content,
+      sources: item.sources,
+      tags: item.tags,
+      readingTimeMinutes: Math.max(1, Math.min(60, Math.ceil(wordCount / 200))),
+      editorialSource: 'ai_assisted_sol',
+      status: 'published',
+      featured,
+      isDemo: false,
+      publishedAt: item.scheduledDate,
+      seoTitle: '',
+      seoDescription: '',
+      updatedAt: FieldValue.serverTimestamp(),
+    };
+
+    const existing = await firestoreDb
+      .collection('articles')
+      .where('slug', '==', item.slug)
+      .limit(1)
+      .get();
+
+    let articleId: string;
+    let alreadyPublished = false;
+    if (!existing.empty) {
+      const doc = existing.docs[0];
+      articleId = doc.id;
+      alreadyPublished = doc.data().status === 'published';
+      await doc.ref.set(fields, { merge: true });
+    } else {
+      articleId = `art_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+      await firestoreDb.collection('articles').doc(articleId).set({
+        ...fields,
+        authorId: 'sol-webhook',
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    }
+
+    // Auditoria (não bloqueia a publicação se falhar)
+    try {
+      const auditId = `aud_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+      await firestoreDb.collection('audit_logs').doc(auditId).set({
+        actorUid: 'sol-webhook',
+        actorEmail: 'sol@baruk-news',
+        actorRole: 'gestor',
+        action: 'publish',
+        collectionName: 'articles',
+        documentId: articleId,
+        summary: `Notícia (published, automática Sol): ${item.title}`.slice(0, 300),
+        createdAt: FieldValue.serverTimestamp(),
+      });
+    } catch {
+      // Auditoria é registro, não trava a publicação
+    }
+
+    return { articleId, alreadyPublished };
+  } catch (error) {
+    console.warn('[sol-publish] Firestore publish failed, article kept in inbox queue:', item.id, error instanceof Error ? error.message : 'unknown');
+    return null;
+  }
+}
 
 // =========================================================
 // PENDING LEADS QUEUE (Safety net when RD Station is down
@@ -486,6 +611,7 @@ async function startServer() {
       ),
       appUrlConfigured: Boolean(process.env.APP_URL?.trim()),
       solWebhookConfigured: Boolean(process.env.SOL_WEBHOOK_SECRET?.trim()),
+      solAutoPublishConfigured: Boolean(firestoreDb),
     });
   });
 
@@ -515,7 +641,7 @@ async function startServer() {
   // =========================================================
   // SOL EDITORIAL WEBHOOK & ADMIN INBOX ENDPOINTS
   // =========================================================
-  app.post('/api/sol/articles', (req: Request, res: Response) => {
+  app.post('/api/sol/articles', async (req: Request, res: Response) => {
     const ip = req.ip || req.socket.remoteAddress || 'unknown';
     if (isSolRateLimited(ip)) {
       res.status(429).json({
@@ -581,6 +707,28 @@ async function startServer() {
       sourceAgent: cleanStr(body.sourceAgent, 60) || 'Sol',
     };
 
+    // Publicação automática (autorização do Will, 21/12/2026): chave
+    // válida já foi conferida acima; sem chave ou com chave errada a
+    // requisição nem chega aqui (401). featured só se vier true.
+    const published = await publishSolArticle(item, body.featured === true);
+    if (published) {
+      // Publicado: sai da Fila (inclusive cópia pendente do mesmo slug)
+      solInbox = solInbox.filter((i) => i.slug !== item.slug);
+      saveSolInbox(solInbox);
+      res.status(201).json({
+        ok: true,
+        id: item.id,
+        articleId: published.articleId,
+        slug: item.slug,
+        scheduledDate: item.scheduledDate,
+        status: 'published',
+        alreadyPublished: published.alreadyPublished,
+        message: 'Matéria publicada automaticamente no BARUK NEWS.',
+      });
+      return;
+    }
+
+    // Firestore indisponível: não perde a matéria, espera na Fila.
     solInbox.unshift(item);
     if (solInbox.length > MAX_SOL_INBOX) solInbox.length = MAX_SOL_INBOX;
     saveSolInbox(solInbox);
@@ -591,7 +739,8 @@ async function startServer() {
       slug: item.slug,
       scheduledDate: item.scheduledDate,
       status: 'pending_review',
-      message: 'Matéria recebida na Fila da Sol no BARUK ADMIN para revisão e publicação.',
+      message:
+        'Publicação automática indisponível (Firestore não configurado ou falhou). Matéria recebida na Fila da Sol no BARUK ADMIN para revisão e publicação.',
     });
   });
 
