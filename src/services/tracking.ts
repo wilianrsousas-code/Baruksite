@@ -22,6 +22,27 @@ declare global {
 
 const firedConversionKeys = new Set<string>();
 const injectedScripts = new Set<string>();
+const initializedMetaPixels = new Set<string>();
+let lastMetaPageViewKey = '';
+let lastGaPageViewKey = '';
+
+interface MetaFbqFunction {
+  (...args: unknown[]): void;
+  callMethod?: (...args: unknown[]) => void;
+  queue: unknown[][];
+  push: (...args: unknown[]) => void;
+  loaded: boolean;
+  version: string;
+  getState?: () => { pixels?: Array<{ id?: string }> };
+}
+
+function sendMetaPageViewOnce() {
+  if (typeof window.fbq !== 'function') return;
+  const pageKey = `${window.location.pathname}${window.location.search}`;
+  if (lastMetaPageViewKey === pageKey) return;
+  lastMetaPageViewKey = pageKey;
+  window.fbq('track', 'PageView');
+}
 
 export function getStoredConsent(): CookieConsentState {
   try {
@@ -182,27 +203,48 @@ export function initConsentGatedTrackers(
     }
   }
 
-  // Marketing: Meta Pixel & RD Station Monitoring Script
-  if (consent.marketing) {
+  // Marketing: Meta Pixel & RD Station Monitoring Script (strictly gated by marketing cookie consent)
+  if (!consent.marketing) {
+    if (typeof window.fbq === 'function') {
+      window.fbq('consent', 'revoke');
+    }
+  } else {
     const pixelId = settings.metaPixelId?.trim() || '';
-    if (/^\d{8,22}$/.test(pixelId) && !injectedScripts.has('baruk-meta-pixel')) {
-      const fbqFn = function (...args: unknown[]) {
-        (fbqFn as unknown as { queue: unknown[][] }).queue.push(args);
-      } as unknown as {
-        (...args: unknown[]): void;
-        queue: unknown[][];
-        push: (...args: unknown[]) => void;
-        loaded: boolean;
-        version: string;
-      };
-      fbqFn.queue = [];
-      fbqFn.push = fbqFn;
-      fbqFn.loaded = true;
-      fbqFn.version = '2.0';
-      window.fbq = fbqFn;
-      window._fbq = fbqFn;
-      injectExternalScript('baruk-meta-pixel', 'https://connect.facebook.net/en_US/fbevents.js');
-      window.fbq('init', pixelId);
+    if (/^\d{8,22}$/.test(pixelId)) {
+      if (typeof window.fbq !== 'function') {
+        const fbqFn = function (...args: unknown[]) {
+          if (fbqFn.callMethod) {
+            fbqFn.callMethod(...args);
+          } else {
+            fbqFn.queue.push(args);
+          }
+        } as unknown as MetaFbqFunction;
+        fbqFn.queue = [];
+        fbqFn.push = fbqFn;
+        fbqFn.loaded = true;
+        fbqFn.version = '2.0';
+        window.fbq = fbqFn;
+        if (!window._fbq) {
+          window._fbq = fbqFn;
+        }
+        injectExternalScript('baruk-meta-pixel', 'https://connect.facebook.net/en_US/fbevents.js');
+      }
+
+      const existingFbq = window.fbq as unknown as MetaFbqFunction;
+      const alreadyInMetaState =
+        typeof existingFbq.getState === 'function' &&
+        Boolean(existingFbq.getState()?.pixels?.some((p) => String(p.id) === pixelId));
+
+      window.fbq('consent', 'grant');
+
+      if (!initializedMetaPixels.has(pixelId) && !alreadyInMetaState) {
+        window.fbq('init', pixelId);
+        initializedMetaPixels.add(pixelId);
+      } else if (alreadyInMetaState) {
+        initializedMetaPixels.add(pixelId);
+      }
+
+      sendMetaPageViewOnce();
     }
 
     const rdUrl = settings.rdTrackingScriptUrl?.trim() || '';
@@ -247,7 +289,9 @@ export function trackEvent(
   if (metadata?.contentCategory) safePayload.content_category = metadata.contentCategory.slice(0, 80);
 
   if (consent.marketing && typeof window.fbq === 'function') {
-    if (eventName === 'WhatsAppClick') {
+    if (eventName === 'PageView') {
+      sendMetaPageViewOnce();
+    } else if (eventName === 'WhatsAppClick') {
       // Custom event — never counted as Lead or Purchase
       window.fbq('trackCustom', 'WhatsAppClick', safePayload);
     } else {
@@ -256,18 +300,26 @@ export function trackEvent(
   }
 
   if (consent.analytics) {
-    if (typeof window.gtag === 'function') {
-      if (eventName === 'PageView') {
-        window.gtag('event', 'page_view', {
-          page_path: window.location.pathname,
-          page_title: safePayload.content_name || document.title,
-        });
-      } else {
+    if (eventName === 'PageView') {
+      const pageKey = `${window.location.pathname}${window.location.search}`;
+      if (lastGaPageViewKey !== pageKey) {
+        lastGaPageViewKey = pageKey;
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'page_view', {
+            page_path: window.location.pathname,
+            page_title: safePayload.content_name || document.title,
+          });
+        }
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ event: eventName, ...safePayload });
+      }
+    } else {
+      if (typeof window.gtag === 'function') {
         window.gtag('event', eventName, safePayload);
       }
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ event: eventName, ...safePayload });
     }
-    window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: eventName, ...safePayload });
   }
 }
 

@@ -108,7 +108,7 @@ export const DEFAULT_INTEGRATION_SETTINGS: IntegrationSettings = {
   rdEventVisit: 'baruk_agendamento_visita',
   rdEventRecruitment: 'baruk_recrutamento',
   rdEventContact: 'baruk_contato_comercial',
-  metaPixelId: '',
+  metaPixelId: '1632207395594020',
   ga4MeasurementId: 'G-9S5EWRGBG9',
   gtmContainerId: 'GTM-N32LRMBM',
 };

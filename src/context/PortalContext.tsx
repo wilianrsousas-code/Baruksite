@@ -143,6 +143,9 @@ export function PortalProvider({ children }: { children: React.ReactNode }) {
       }
       if (integrationsRes.status === 'fulfilled' && integrationsRes.value) {
         const mergedInt = { ...DEFAULT_INTEGRATION_SETTINGS, ...integrationsRes.value };
+        if (!mergedInt.metaPixelId?.trim()) {
+          mergedInt.metaPixelId = DEFAULT_INTEGRATION_SETTINGS.metaPixelId;
+        }
         if (!mergedInt.ga4MeasurementId?.trim()) {
           mergedInt.ga4MeasurementId = DEFAULT_INTEGRATION_SETTINGS.ga4MeasurementId;
         }
