@@ -90,7 +90,7 @@ export function ContactPage() {
                       href={siteSettings.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Seguir Instagram oficial @eq.baruck"
+                      aria-label="Seguir Instagram oficial @equipebaruk"
                       className="inline-flex items-center gap-2 px-4 py-2.5 min-h-[42px] text-xs font-bold bg-[#101010] hover:bg-[#FF7900] text-white rounded-md transition-colors whitespace-nowrap"
                     >
                       <svg
@@ -107,7 +107,7 @@ export function ContactPage() {
                         <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
                         <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
                       </svg>
-                      Instagram (@eq.baruck)
+                      Instagram (@equipebaruk)
                     </a>
                   )}
                   {siteSettings.facebookUrl && isSafeHttpUrl(siteSettings.facebookUrl) && (

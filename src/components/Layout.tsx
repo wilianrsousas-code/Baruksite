@@ -223,7 +223,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                       href={siteSettings.instagramUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Instagram oficial @eq.baruck"
+                      aria-label="Instagram oficial @equipebaruk"
                       className="inline-flex items-center gap-2 px-3.5 py-2 min-h-[40px] rounded-md border border-white/15 bg-white/5 hover:border-[#FF7900] hover:bg-[#FF7900] text-white text-xs font-semibold transition-colors whitespace-nowrap"
                     >
                       <svg
